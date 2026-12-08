@@ -41,8 +41,9 @@ for (const { path, heading } of pages) {
 }
 
 test("fund a need: board → detail → give panel", async ({ page }) => {
-  await page.goto("/needs/", { waitUntil: "networkidle" }); // let the page hydrate before clicking
+  await page.goto("/needs/");
   const first = page.locator('a[href*="/needs/JLN-"]').first();
+  await expect(first).toBeVisible();
   await Promise.all([page.waitForURL(/\/needs\/JLN-\d+/, { timeout: 45_000 }), first.click()]);
   await expect(page.getByText(/Fund the remainder/i).first()).toBeVisible();
 });
@@ -69,7 +70,8 @@ test("gallery lightbox opens and closes with Escape", async ({ page }) => {
 });
 
 test("missionary directory → profile", async ({ page }) => {
-  await page.goto("/missionaries/", { waitUntil: "networkidle" });
+  await page.goto("/missionaries/");
+  await expect(page.getByRole("link", { name: /Read more/ }).first()).toBeVisible();
   await Promise.all([
     page.waitForURL(/\/missionaries\/[a-z0-9-]+/, { timeout: 45_000 }),
     page
