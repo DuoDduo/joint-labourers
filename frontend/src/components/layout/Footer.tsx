@@ -78,6 +78,18 @@ export function Footer() {
           </div>
           <p className="mt-12 text-xs text-white/65">
             © {new Date().getFullYear()} {site.name}. Design preview: sample data and placeholder photos.
+            <span className="mx-2" aria-hidden>
+              ·
+            </span>
+            <Link className="underline hover:text-aqua" href="/privacy">
+              Privacy
+            </Link>
+            <span className="mx-2" aria-hidden>
+              ·
+            </span>
+            <Link className="underline hover:text-aqua" href="/terms">
+              Terms
+            </Link>
           </p>
         </div>
       </div>

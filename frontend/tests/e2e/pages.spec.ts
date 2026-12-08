@@ -11,6 +11,11 @@ const pages = [
   { path: "/pray/", heading: /./ },
   { path: "/pray/watches/", heading: /./ },
   { path: "/give/", heading: /Give/i },
+  { path: "/missionaries/", heading: /labourers/i },
+  { path: "/contact/", heading: /hear from you/i },
+  { path: "/privacy/", heading: /Privacy/i },
+  { path: "/terms/", heading: /Terms/i },
+  { path: "/admin/login/", heading: /Staff sign in/i },
 ];
 
 for (const { path, heading } of pages) {
@@ -61,4 +66,27 @@ test("gallery lightbox opens and closes with Escape", async ({ page }) => {
   await expect(dialog).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
+});
+
+test("missionary directory → profile", async ({ page }) => {
+  await page.goto("/missionaries/", { waitUntil: "networkidle" });
+  await Promise.all([
+    page.waitForURL(/\/missionaries\/[a-z0-9-]+/, { timeout: 45_000 }),
+    page
+      .getByRole("link", { name: /Read more/ })
+      .first()
+      .click(),
+  ]);
+  await expect(page.locator("h1")).toBeVisible();
+  await expect(page.getByText(/Monthly support goal/)).toBeVisible();
+});
+
+test("contact form sends and confirms", async ({ page }) => {
+  await page.goto("/contact/?topic=CHURCH_PARTNERSHIP", { waitUntil: "networkidle" });
+  await expect(page.getByRole("radio", { name: /Church or group partnership/ })).toBeChecked();
+  await page.getByLabel(/Your name/).fill("E2E Tester");
+  await page.getByLabel(/^Email/).fill("e2e@example.org");
+  await page.getByLabel(/^Message/).fill("Testing the contact form from the browser tests.");
+  await page.getByRole("button", { name: /Send message/ }).click();
+  await expect(page.getByText(/our partnerships team/)).toBeVisible();
 });

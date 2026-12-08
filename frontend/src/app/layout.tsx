@@ -26,12 +26,32 @@ export const metadata: Metadata = {
   openGraph: { siteName: site.name, type: "website", images: ["/images/illustrations/luke-8-3.jpg"] },
 };
 
+const organisationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "NGO",
+  name: site.name,
+  alternateName: site.shortName,
+  url: site.url,
+  logo: `${site.url}${asset("/brand/logo-mark.png")}`,
+  description: site.description,
+  email: site.email,
+  telephone: site.phone,
+  areaServed: "Africa",
+};
+
 export const viewport: Viewport = { themeColor: "#14145a" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-GB" className={`${outfit.variable} ${playfair.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <script
+          type="application/ld+json"
+          // Organisation details for search engines (name, logo, contact). Static, no user input.
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organisationJsonLd) }}
+        />
+      </body>
     </html>
   );
 }
