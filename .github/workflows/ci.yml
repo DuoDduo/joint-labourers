@@ -81,5 +81,76 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Typecheck
         run: pnpm typecheck
+      - name: Lint
+        run: pnpm lint
+      - name: Format
+        run: pnpm format:check
+      - name: Unit tests
+        run: pnpm test:unit
       - name: Build
         run: pnpm build
+
+  e2e:
+    # Key pages in a real browser (desktop + phone) against the API with sample data:
+    # headings render, no sideways scroll, no console errors, no serious axe violations.
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: sqlite+aiosqlite:///./e2e.db
+      API_URL: http://127.0.0.1:4000/api/v1
+      NEXT_PUBLIC_API_URL: http://127.0.0.1:4000/api/v1
+      NEXT_PUBLIC_NOINDEX: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv python install 3.12 && uv sync --frozen
+        working-directory: backend
+      - name: Start API with sample data
+        working-directory: backend
+        run: |
+          uv run alembic upgrade head && uv run python -m app.seed --demo
+          nohup uv run uvicorn app.main:app --port 4000 > api.log 2>&1 &
+          for i in $(seq 1 30); do curl -fs http://127.0.0.1:4000/api/v1/health && exit 0; sleep 1; done
+          cat api.log; exit 1
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+        working-directory: frontend
+      - run: pnpm exec playwright install --with-deps chromium
+        working-directory: frontend
+      - name: Build and start site
+        working-directory: frontend
+        run: |
+          pnpm build
+          nohup pnpm start > web.log 2>&1 &
+          for i in $(seq 1 30); do curl -fs http://127.0.0.1:3000 > /dev/null && exit 0; sleep 1; done
+          cat web.log; exit 1
+      - name: Playwright
+        working-directory: frontend
+        run: pnpm test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: frontend/playwright-report
+          retention-days: 7
+
+  docker:
+    # The backend image used on Render must build, migrate and answer its health check.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t jlici-api ./backend
+      - name: Health check
+        run: |
+          docker run -d --name api -p 4000:8000 -e APP_ENV=development -e DATABASE_URL=sqlite+aiosqlite:///./ci.db jlici-api
+          for i in $(seq 1 30); do curl -fs http://127.0.0.1:4000/api/v1/health && exit 0; sleep 1; done
+          docker logs api; exit 1
