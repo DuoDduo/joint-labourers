@@ -71,7 +71,7 @@ export function ContactForm({ initialTopic = "GENERAL" }: { initialTopic?: Conta
               />
               <span>
                 <span className="block font-semibold text-ink-900">{t.label}</span>
-                <span className="block text-sm text-ink-500">{t.hint}</span>
+                <span className="block text-sm text-ink-600">{t.hint}</span>
               </span>
             </label>
           ))}
