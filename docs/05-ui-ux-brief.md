@@ -21,12 +21,12 @@ Brand colours from the deck, with the role each plays and whether it passes cont
 | `brand-sky` | **#00CCFF** | Accent: progress bar fill, icons, highlights, dove/globe | 1.9 : 1 ❌ **never for text on white** |
 | `brand-orange` | **#E66D22** | Action / warmth: "Give" buttons, urgency tags | 3.2 : 1 ⚠️ large text only |
 | `brand-orange-700` | #C2531A | Orange **buttons with white text**, small orange text | 4.6 : 1 ✅ AA |
-| `brand-gold` | ≈ #F2CF3B *(to confirm)* | Celebrations: "Fully funded", answered prayer badge | text must be dark on it |
-| `ink-600` | **#606062** | Body text | 6.3 : 1 ✅ |
-| `ink-500` | **#727376** | Secondary text, captions | 4.8 : 1 ✅ |
+| `gold` | **#FFE844** | Accent on dark panels (eyebrow dots, step numbers, highlights), "Fully funded" | 13 : 1 behind night text; never text on white |
+| `ink-600` | **#606062** | Body text; captions on tinted panels | 6.3 : 1 ✅ |
+| `ink-500` | **#727376** | Captions on white (steps down to ink-600 on tinted panels automatically) | 4.7 : 1 ✅ on white |
 | `surface` | #FFFFFF / #F7F8FC | Backgrounds | n/a |
 
-> ⚠️ **Deck mismatch:** on the palette slide the yellow swatch is labelled `#606062`, which is a grey. Please ask the logo designer for the correct yellow hex. Until then, `#F2CF3B` (sampled) is used as a placeholder.
+> **Deck note:** the yellow swatch is labelled `#606062` on the palette slide, but its actual fill is **#FFE844**, which is what the site uses.
 
 **Rules:**
 - 60% white/light surfaces, 30% indigo, 10% orange (orange is kept for "Give" and urgency so it stands out).

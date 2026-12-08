@@ -16,7 +16,7 @@ export function Footer() {
           <div className="flex flex-wrap items-end justify-between gap-8 border-b border-white/10 pb-12">
             <div className="max-w-3xl space-y-5">
               <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-white/85 uppercase">
-                <span className="size-2 rounded-full bg-aqua" aria-hidden /> Labour with us
+                <span className="size-2 rounded-full bg-gold" aria-hidden /> Labour with us
               </p>
               <h2 className="text-4xl leading-tight text-white sm:text-5xl">
                 The Lord of the Harvest is counting on you, <em>yield your vessel today!</em>

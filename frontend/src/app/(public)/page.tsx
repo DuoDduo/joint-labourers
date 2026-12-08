@@ -63,7 +63,7 @@ export default async function HomePage() {
         <div className="grid min-h-[600px] gap-10 px-5 pt-14 pb-10 sm:px-8 sm:pt-20 lg:min-h-[660px] lg:grid-cols-[1.3fr_1fr] lg:items-end lg:px-12 lg:pb-14">
           <div className="space-y-6 self-center">
             <div className="flex w-fit items-center gap-3 rounded-full bg-white/10 py-1.5 pr-4 pl-1.5 backdrop-blur">
-              <span className="flex size-8 items-center justify-center rounded-full bg-aqua text-night">
+              <span className="flex size-8 items-center justify-center rounded-full bg-gold text-night">
                 <HandHeart className="size-4" aria-hidden />
               </span>
               <span className="text-sm font-semibold text-white">Join our mission</span>
@@ -257,7 +257,7 @@ export default async function HomePage() {
             />
             <p className="font-display text-3xl leading-snug sm:text-4xl">
               Intercessory prayers are core to our campaigns. At JLICI,{" "}
-              <em className="font-serif text-aqua italic">no giving or act of service</em> is acceptable without a
+              <em className="font-serif text-gold italic">no giving or act of service</em> is acceptable without a
               commitment to pray.
             </p>
             <ButtonLink href="/pray" variant="accent" arrow className="mt-8">
@@ -406,7 +406,7 @@ export default async function HomePage() {
               <div className="grid gap-6 sm:grid-cols-[1fr_auto] sm:items-center">
                 <div>
                   <p className="text-sm text-white/60">Step 04</p>
-                  <span className="mt-3 inline-block rounded-full bg-aqua px-3 py-1 text-xs font-semibold text-night">
+                  <span className="mt-3 inline-block rounded-full bg-gold px-3 py-1 text-xs font-semibold text-night">
                     Proof guaranteed
                   </span>
                   <h3 className="mt-3 text-2xl text-white">You see it was met</h3>

@@ -138,7 +138,7 @@ export default async function AboutPage() {
             <ol className="space-y-5">
               {MANDATE.map((m, i) => (
                 <li key={m} className="flex gap-5 rounded-2xl bg-white/5 p-5 ring-1 ring-white/10">
-                  <span className="font-serif text-4xl text-aqua italic">0{i + 1}</span>
+                  <span className="font-serif text-4xl text-gold italic">0{i + 1}</span>
                   <p className="text-lg leading-relaxed text-white/90">{m}</p>
                 </li>
               ))}

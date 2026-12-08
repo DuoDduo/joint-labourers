@@ -25,12 +25,14 @@
   --color-give: #e66d22;
   --color-give-700: #c2531a;
 
-  --color-gold: #f2cf3b; /* placeholder until JLICI confirms the yellow hex */
-  --color-gold-50: #fdf8e1;
+  --color-gold: #ffe844; /* brand yellow (deck swatch fill; its label reads #606062 by mistake) */
+  --color-gold-200: #fff29a;
+  --color-gold-100: #fff6bd;
+  --color-gold-50: #fffbe0;
 
   --color-ink-900: #111118;
-  --color-ink-600: #55555f;
-  --color-ink-500: #6b6b75;
+  --color-ink-600: #606062; /* brand grey, body text */
+  --color-ink-500: #727376; /* brand grey, captions on white only */
   --color-line: #e7e7ee;
   --color-surface: #f4f4f7;
 
@@ -71,6 +73,18 @@
   }
   .tabular {
     font-variant-numeric: tabular-nums;
+  }
+  /* Brand grey #727376 reaches AA on white only. On tinted panels captions step
+     down to the darker brand grey so they stay readable. */
+  .bg-surface,
+  .bg-aqua-50,
+  .bg-aqua-100,
+  .bg-brand-50,
+  .bg-give-50,
+  .bg-gold-50,
+  .bg-gold-100,
+  .bg-gold {
+    --color-ink-500: var(--color-ink-600);
   }
 }
 

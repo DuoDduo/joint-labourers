@@ -72,7 +72,7 @@ export function Eyebrow({ children, onDark = false }: { children: ReactNode; onD
         onDark ? "text-white/85" : "text-ink-900",
       )}
     >
-      <span className={clsx("size-2 rounded-full", onDark ? "bg-aqua" : "bg-brand")} aria-hidden />
+      <span className={clsx("size-2 rounded-full", onDark ? "bg-gold" : "bg-brand")} aria-hidden />
       {children}
     </p>
   );
