@@ -239,36 +239,6 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      {/* ── Leadership ─────────────────────────────────────────────── */}
-      <section className="wrap mt-24" aria-labelledby="leaders-title">
-        <div className="mb-10 space-y-4">
-          <Eyebrow>Leadership</Eyebrow>
-          <h2 id="leaders-title" className="text-4xl leading-tight sm:text-5xl">
-            Serving <em>together</em>
-          </h2>
-        </div>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          <article className="rounded-[var(--radius-card)] bg-surface p-3">
-            <div
-              className="flex aspect-square items-center justify-center rounded-2xl bg-night font-display text-5xl text-white"
-              aria-hidden
-            >
-              WS
-            </div>
-            <div className="p-3 pt-5">
-              <h3 className="text-xl">Mr Wole Sina-Olulana</h3>
-              <p className="text-sm text-ink-500">Director</p>
-            </div>
-          </article>
-          <article className="flex flex-col justify-center rounded-[var(--radius-card)] border border-dashed border-line p-6 text-ink-500 lg:col-span-3">
-            <p className="font-display text-xl text-ink-900">Board and leadership profiles</p>
-            <p className="mt-2 text-sm">
-              Photos and short biographies of the trustees and leadership team will appear here.
-            </p>
-          </article>
-        </div>
-      </section>
-
       {/* ── Closing call ───────────────────────────────────────────── */}
       <section className="wrap mt-24" aria-labelledby="calling-title">
         <div className="grid gap-10 rounded-[var(--radius-panel)] bg-aqua-50 p-6 sm:p-10 lg:grid-cols-[1.3fr_1fr] lg:items-center">

@@ -7,7 +7,7 @@
 ```
 jointlabourers.org
 ├── /                              Home
-├── /about                         About: story, faith, leadership, accountability charter
+├── /about                         About: story, faith, accountability charter (no leadership or board profiles, by request)
 ├── /missionaries                  Adopt a Missionary: directory (filter by region)
 │   └── /missionaries/[slug]       Missionary profile (alias if sensitive) + tiers + their open needs
 ├── /needs                         Missionary Needs Board (contributory)
