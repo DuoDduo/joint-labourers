@@ -40,9 +40,10 @@
 
 | Method | Path | Notes | Access |
 |--------|------|-------|--------|
-| GET | `/missionaries?region=&page=` | public view: alias, region, bio, photo (null if sensitive), monthly target + raised this month | public |
-| GET | `/missionaries/:slug` | + open needs, tier prices | public |
-| POST/PATCH | `/admin/missionaries[/:id]` | full record incl. encrypted fields | admin, field |
+| GET | `/missionaries?region=` | ✅ cards: public name (alias if sensitive), region, location, focus, summary, photo (always null if sensitive), monthly target, open need count | public |
+| GET | `/missionaries/:slug` | ✅ card + full bio, joined date, open needs. Inactive → 404 | public |
+| GET | `/admin/missionaries` | ✅ all, including hidden, with bio | admin, field |
+| POST/PATCH | `/admin/missionaries[/:id]` | ✅ `{publicName, regionSlug, isSensitive, publicLocation?, ministryFocus?, bio, monthlyTargetMinor, monthlyTargetCurrency, isActive}`; slug from the name; audit-logged. Encrypted fields and photos come with media upload | admin, field |
 
 ## 4. Needs (contributory)
 
@@ -142,8 +143,9 @@
 
 | Method | Path | Notes | Access |
 |--------|------|-------|--------|
-| POST | `/contact` | `{category, name, email, phone?, subject?, message}` | public |
-| GET/PATCH | `/admin/contact[/:id]` | inbox, resolve | admin |
+| POST | `/contact` | ✅ `{category, name, email, phone?, subject?, message, website?}` → 202 `{received, routedTo}`. `website` is a honeypot: filled → 202 but nothing stored | public |
+| GET | `/admin/contact?category=&resolved=&page=&pageSize=` | ✅ inbox, newest first | admin, field, finance |
+| PATCH | `/admin/contact/:id` | ✅ `{isResolved}`, audit-logged | admin, field, finance |
 | POST | `/admin/media/sign` | signed Cloudinary upload params (metadata stripped) | staff |
 | POST | `/admin/media` | register uploaded asset | staff |
 | PUT | `/admin/content/:key` | update content block → triggers revalidate | content, admin |

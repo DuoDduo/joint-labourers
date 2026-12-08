@@ -14,9 +14,9 @@ export const mainNav = [
   { href: "/pray", label: "Pray" },
   { href: "/gallery", label: "Gallery" },
   { href: "/about", label: "About" },
-  { href: "/missionaries", label: "Missionaries", soon: true },
+  { href: "/missionaries", label: "Missionaries" },
   { href: "/transit-housing", label: "Transit Housing", soon: true },
-  { href: "/contact", label: "Contact", soon: true },
+  { href: "/contact", label: "Contact" },
 ] as const;
 
 export const categoryLabels: Record<string, string> = {

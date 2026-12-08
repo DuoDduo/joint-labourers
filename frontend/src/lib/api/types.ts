@@ -116,3 +116,43 @@ export interface Problem {
   detail?: string;
   [key: string]: unknown;
 }
+
+export type ContactCategory =
+  "GENERAL" | "MISSIONARY_SEEKING_SUPPORT" | "CHURCH_PARTNERSHIP" | "MEDIA_TESTIMONIES" | "GIVING_QUESTION";
+
+export interface ContactAck {
+  received: boolean;
+  routedTo: string;
+}
+
+export interface ContactMessage {
+  id: string;
+  category: ContactCategory;
+  name: string;
+  email: string;
+  phone: string | null;
+  subject: string | null;
+  message: string;
+  isResolved: boolean;
+  createdAt: string;
+}
+
+export interface MissionaryCard {
+  slug: string;
+  publicName: string;
+  isSensitive: boolean;
+  publicLocation: string | null;
+  region: Region;
+  ministryFocus: string | null;
+  summary: string;
+  photo: string | null;
+  monthlyTargetMinor: string;
+  monthlyTargetCurrency: Currency;
+  openNeedCount: number;
+}
+
+export interface MissionaryDetail extends MissionaryCard {
+  bio: string;
+  joinedAt: string | null;
+  needs: NeedCard[];
+}
