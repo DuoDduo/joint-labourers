@@ -316,7 +316,7 @@ export default async function HomePage() {
                 <span className="flex items-center gap-2 text-sm font-semibold text-ink-900">
                   <Lightbulb className="size-4 text-brand" aria-hidden /> Did you know?
                 </span>
-                <span className="font-serif text-3xl text-brand-200 italic">0{i + 1}</span>
+                <span className="font-serif text-3xl text-brand italic">0{i + 1}</span>
               </div>
               <p className="mt-6 font-display text-xl leading-snug text-ink-900">{fact}</p>
             </article>

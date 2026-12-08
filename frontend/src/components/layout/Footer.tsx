@@ -73,10 +73,10 @@ export function Footer() {
             <div>
               <h3 className="mb-3 font-sans text-sm font-semibold tracking-wide text-white uppercase">Prayer hubs</h3>
               <p className="text-sm text-white/70">Sydney · Lagos · New York · Vancouver</p>
-              <p className="mt-1 text-sm text-white/45">Around the clock, around the world.</p>
+              <p className="mt-1 text-sm text-white/65">Around the clock, around the world.</p>
             </div>
           </div>
-          <p className="mt-12 text-xs text-white/45">
+          <p className="mt-12 text-xs text-white/65">
             © {new Date().getFullYear()} {site.name}. Design preview: sample data and placeholder photos.
           </p>
         </div>

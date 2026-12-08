@@ -58,10 +58,11 @@ export function Tile({
     <button
       type="button"
       onClick={() => open(item.src)}
-      aria-label={`View full size: ${item.caption}`}
       // w-full: a block-level <button> shrinks to its content unless told to fill its column
       className={clsx("group relative block w-full overflow-hidden text-left", className)}
     >
+      {/* Name comes from the content, so any visible text (badge, caption) is part of it (WCAG 2.5.3). */}
+      <span className="sr-only">View full size: {item.caption}. </span>
       {fill ? (
         <Image
           src={item.src}

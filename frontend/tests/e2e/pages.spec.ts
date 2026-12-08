@@ -36,17 +36,18 @@ for (const { path, heading } of pages) {
 }
 
 test("fund a need: board → detail → give panel", async ({ page }) => {
-  await page.goto("/needs/");
+  await page.goto("/needs/", { waitUntil: "networkidle" }); // let the page hydrate before clicking
   const first = page.locator('a[href*="/needs/JLN-"]').first();
-  await first.click();
-  await expect(page).toHaveURL(/\/needs\/JLN-\d+/);
+  await Promise.all([page.waitForURL(/\/needs\/JLN-\d+/, { timeout: 45_000 }), first.click()]);
   await expect(page.getByText(/Fund the remainder/i).first()).toBeVisible();
 });
 
 test("prayer watch detail lists shifts", async ({ page }) => {
   await page.goto("/pray/watches/");
-  await page.locator('a[href*="/pray/watches/"]').first().click();
-  await expect(page).toHaveURL(/\/pray\/watches\/[a-z0-9-]+/);
+  await Promise.all([
+    page.waitForURL(/\/pray\/watches\/[a-z0-9-]+/, { timeout: 45_000 }),
+    page.locator('a[href*="/pray/watches/"]').first().click(),
+  ]);
   await expect(page.locator("h1")).toBeVisible();
 });
 

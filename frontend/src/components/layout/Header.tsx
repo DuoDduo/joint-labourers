@@ -34,7 +34,7 @@ export function Header() {
             "soon" in item && item.soon ? (
               <span
                 key={item.href}
-                className="hidden cursor-default rounded-full px-3 py-1.5 text-sm whitespace-nowrap text-ink-500/60 xl:inline"
+                className="hidden cursor-default rounded-full px-3 py-1.5 text-sm whitespace-nowrap text-ink-500 xl:inline"
                 title="Coming in the next preview"
               >
                 {item.label}
@@ -55,11 +55,7 @@ export function Header() {
           )}
         </nav>
 
-        <a
-          href={`tel:${site.phone.replace(/\s/g, "")}`}
-          className="ml-auto hidden items-center gap-2.5 md:flex"
-          aria-label={`Call us on ${site.phone}`}
-        >
+        <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="ml-auto hidden items-center gap-2.5 md:flex">
           <span className="flex size-9 items-center justify-center rounded-full bg-aqua-100 text-night">
             <Phone className="size-4" aria-hidden />
           </span>
