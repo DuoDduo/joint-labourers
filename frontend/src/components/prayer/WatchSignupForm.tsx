@@ -73,7 +73,9 @@ export function WatchSignupForm({ watch, hubs }: { watch: WatchDetail; hubs: Pra
       onSubmit={async (e) => {
         e.preventDefault();
         const f = new FormData(e.currentTarget);
-        const local = String(f.get("phone") ?? "").replace(/\D/g, "").replace(/^0+/, "");
+        const local = String(f.get("phone") ?? "")
+          .replace(/\D/g, "")
+          .replace(/^0+/, "");
         setSaving(true);
         setError(null);
         try {
@@ -138,7 +140,14 @@ export function WatchSignupForm({ watch, hubs }: { watch: WatchDetail; hubs: Pra
 
       <label className="block text-sm font-semibold text-ink-900">
         Email address <span className="text-give-700">*</span>
-        <input name="email" type="email" required autoComplete="email" placeholder="eg: you@example.com" className={input} />
+        <input
+          name="email"
+          type="email"
+          required
+          autoComplete="email"
+          placeholder="eg: you@example.com"
+          className={input}
+        />
       </label>
 
       <label className="block text-sm font-semibold text-ink-900">
@@ -155,7 +164,8 @@ export function WatchSignupForm({ watch, hubs }: { watch: WatchDetail; hubs: Pra
       <fieldset className="space-y-4 border-t border-line pt-6">
         <legend className="pt-6 text-lg font-semibold text-ink-900">Prayer watch calendar</legend>
         <p className="text-sm text-ink-500">
-          {watch.rounds.length > 1 ? "Choose one in each list." : "Choose your shift."} Times are shown in your time zone ({tz}).
+          {watch.rounds.length > 1 ? "Choose one in each list." : "Choose your shift."} Times are shown in your time
+          zone ({tz}).
         </p>
         {watch.rounds.map((r) => (
           <label key={r.id} className="block text-sm font-semibold text-ink-900">
@@ -180,7 +190,7 @@ export function WatchSignupForm({ watch, hubs }: { watch: WatchDetail; hubs: Pra
 
       <label className="flex gap-3 text-sm">
         <input type="checkbox" name="consent" required className="mt-0.5 size-4" />
-        <span>I'm happy for JLICI to contact me about my prayer watch.</span>
+        <span>I’m happy for JLICI to contact me about my prayer watch.</span>
       </label>
 
       {error && (

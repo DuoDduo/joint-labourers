@@ -8,7 +8,10 @@ export function Footer() {
   return (
     <footer className="mt-24">
       <div className="relative overflow-hidden rounded-t-[var(--radius-panel)] bg-night text-white">
-        <div aria-hidden className="pointer-events-none absolute -bottom-40 -left-32 size-[26rem] rounded-full bg-brand/30 blur-3xl" />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -bottom-40 -left-32 size-[26rem] rounded-full bg-brand/30 blur-3xl"
+        />
         <div className="wrap relative py-14">
           <div className="flex flex-wrap items-end justify-between gap-8 border-b border-white/10 pb-12">
             <div className="max-w-3xl space-y-5">
@@ -24,8 +27,12 @@ export function Footer() {
               </blockquote>
             </div>
             <div className="flex flex-wrap gap-3">
-              <ButtonLink href="/needs" variant="accent" size="lg" arrow>Fund a need</ButtonLink>
-              <ButtonLink href="/pray" variant="outline-light" size="lg">Claim a prayer hour</ButtonLink>
+              <ButtonLink href="/needs" variant="accent" size="lg" arrow>
+                Fund a need
+              </ButtonLink>
+              <ButtonLink href="/pray" variant="outline-light" size="lg">
+                Claim a prayer hour
+              </ButtonLink>
             </div>
           </div>
 
@@ -39,12 +46,28 @@ export function Footer() {
               </div>
               <p className="text-sm text-white/65">{site.tagline}</p>
             </div>
-            <FooterList title="Explore" links={[["/needs", "Missionary needs"], ["/pray", "Prayer network"], ["/give", "Give"], ["/gallery", "Illustrated series"]]} />
+            <FooterList
+              title="Explore"
+              links={[
+                ["/needs", "Missionary needs"],
+                ["/pray", "Prayer network"],
+                ["/give", "Give"],
+                ["/gallery", "Illustrated series"],
+              ]}
+            />
             <div>
               <h3 className="mb-3 font-sans text-sm font-semibold tracking-wide text-white uppercase">Contact</h3>
               <ul className="space-y-2 text-sm text-white/70">
-                <li><a className="hover:text-aqua" href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a></li>
-                <li><a className="hover:text-aqua" href={`mailto:${site.email}`}>{site.email}</a></li>
+                <li>
+                  <a className="hover:text-aqua" href={`tel:${site.phone.replace(/\s/g, "")}`}>
+                    {site.phone}
+                  </a>
+                </li>
+                <li>
+                  <a className="hover:text-aqua" href={`mailto:${site.email}`}>
+                    {site.email}
+                  </a>
+                </li>
               </ul>
             </div>
             <div>
@@ -69,7 +92,9 @@ function FooterList({ title, links }: { title: string; links: [string, string][]
       <ul className="space-y-2 text-sm text-white/70">
         {links.map(([href, label]) => (
           <li key={href}>
-            <Link className="hover:text-aqua" href={href}>{label}</Link>
+            <Link className="hover:text-aqua" href={href}>
+              {label}
+            </Link>
           </li>
         ))}
       </ul>

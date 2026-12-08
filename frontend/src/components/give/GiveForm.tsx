@@ -24,12 +24,21 @@ const METHODS: Record<Currency, { id: string; label: string; icon: typeof Credit
     { id: "ussd", label: "USSD", icon: Hash },
     { id: "transfer", label: "Bank transfer", icon: Building2 },
   ],
-  USD: [{ id: "card", label: "Card", icon: CreditCard }, { id: "transfer", label: "Bank transfer", icon: Building2 }],
-  GBP: [{ id: "card", label: "Card", icon: CreditCard }, { id: "transfer", label: "Bank transfer", icon: Building2 }],
+  USD: [
+    { id: "card", label: "Card", icon: CreditCard },
+    { id: "transfer", label: "Bank transfer", icon: Building2 },
+  ],
+  GBP: [
+    { id: "card", label: "Card", icon: CreditCard },
+    { id: "transfer", label: "Bank transfer", icon: Building2 },
+  ],
   EUR: [{ id: "card", label: "Card", icon: CreditCard }],
   CAD: [{ id: "card", label: "Card", icon: CreditCard }],
   AUD: [{ id: "card", label: "Card", icon: CreditCard }],
-  KES: [{ id: "mpesa", label: "M-Pesa", icon: Smartphone }, { id: "card", label: "Card", icon: CreditCard }],
+  KES: [
+    { id: "mpesa", label: "M-Pesa", icon: Smartphone },
+    { id: "card", label: "Card", icon: CreditCard },
+  ],
 };
 
 const DESIGNATIONS = [
@@ -43,7 +52,9 @@ export function GiveForm({ needCode, needAmountMinor }: { needCode?: string; nee
   const [step, setStep] = useState(1);
   const [frequency, setFrequency] = useState<"once" | "monthly">("once");
   const [currency, setCurrency] = useState<Currency>("NGN");
-  const [major, setMajor] = useState<number>(needAmountMinor ? Number(BigInt(needAmountMinor) / 100n) : PRESETS.NGN[1]!);
+  const [major, setMajor] = useState<number>(
+    needAmountMinor ? Number(BigInt(needAmountMinor) / 100n) : PRESETS.NGN[1]!,
+  );
   const [method, setMethod] = useState("card");
   const amountMinor = (BigInt(Math.max(0, Math.round(major))) * 100n).toString();
 
@@ -60,7 +71,9 @@ export function GiveForm({ needCode, needAmountMinor }: { needCode?: string; nee
             >
               {i + 1}
             </span>
-            <span className={clsx("hidden sm:inline", step === i + 1 ? "font-semibold text-ink-900" : "text-ink-500")}>{label}</span>
+            <span className={clsx("hidden sm:inline", step === i + 1 ? "font-semibold text-ink-900" : "text-ink-500")}>
+              {label}
+            </span>
             {i < 2 && <span className="h-px flex-1 bg-line" aria-hidden />}
           </li>
         ))}
@@ -95,7 +108,9 @@ export function GiveForm({ needCode, needAmountMinor }: { needCode?: string; nee
                 <span className="font-semibold text-ink-900">Where should it go?</span>
                 <select className="mt-1 block min-h-11 w-full rounded-lg border border-line px-3">
                   {DESIGNATIONS.map((d) => (
-                    <option key={d.id} value={d.id}>{d.label}</option>
+                    <option key={d.id} value={d.id}>
+                      {d.label}
+                    </option>
                   ))}
                 </select>
               </label>
@@ -177,11 +192,15 @@ export function GiveForm({ needCode, needAmountMinor }: { needCode?: string; nee
           </label>
           <label className="flex gap-2 text-sm">
             <input type="checkbox" required className="mt-1 size-4" />
-            <span>I'm happy for JLICI to contact me about my gift.</span>
+            <span>I’m happy for JLICI to contact me about my gift.</span>
           </label>
           <div className="flex gap-2">
-            <Button type="button" variant="ghost" onClick={() => setStep(1)}>Back</Button>
-            <Button type="submit" className="flex-1">Continue</Button>
+            <Button type="button" variant="ghost" onClick={() => setStep(1)}>
+              Back
+            </Button>
+            <Button type="submit" className="flex-1">
+              Continue
+            </Button>
           </div>
         </form>
       )}
@@ -209,8 +228,9 @@ export function GiveForm({ needCode, needAmountMinor }: { needCode?: string; nee
           </fieldset>
           {method === "transfer" && (
             <p className="rounded-lg bg-surface p-4 text-sm">
-              You'll get JLICI's account details and a reference like <strong className="font-mono">JLN-0042-8F3K</strong> to put in
-              your transfer narration. We confirm your gift when it arrives.
+              You’ll get JLICI’s account details and a reference like{" "}
+              <strong className="font-mono">JLN-0042-8F3K</strong> to put in your transfer narration. We confirm your
+              gift when it arrives.
             </p>
           )}
           <div className="rounded-lg border border-dashed border-give bg-give-50 p-4 text-sm text-ink-900" role="note">
@@ -218,7 +238,9 @@ export function GiveForm({ needCode, needAmountMinor }: { needCode?: string; nee
             taken here.
           </div>
           <div className="flex gap-2">
-            <Button type="button" variant="ghost" onClick={() => setStep(2)}>Back</Button>
+            <Button type="button" variant="ghost" onClick={() => setStep(2)}>
+              Back
+            </Button>
             <Button type="button" variant="give" size="lg" className="flex-1" disabled>
               Give {formatMinor(amountMinor, currency)}
             </Button>

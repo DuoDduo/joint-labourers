@@ -9,11 +9,46 @@ import { photos } from "@/config/photos";
 
 /** JLICI's five tiers of care (from the original site's "Our Model"). */
 const TIERS = [
-  { tag: "Prayer", title: "Standing in the Gap", text: "Prayer for co-labourers: claim an hour and carry a missionary before the Lord.", href: "/pray", photo: photos.communityCare, icon: HandHeart },
-  { tag: "Regular care", title: "Adopt-a-Missionary", text: "Regular or periodic care for a labourer and their family.", href: "/give", photo: photos.volunteersLagos, icon: Users },
-  { tag: "Crowdfunding", title: "Contributive Support", text: "Many partners give toward one real, checked need until it is met.", href: "/needs", photo: photos.foodBoxes, icon: HeartHandshake },
-  { tag: "One-off", title: "Gifts", text: "A one-off gift, in cash or in kind, where it's needed most.", href: "/give", photo: photos.aidPackages, icon: Gift },
-  { tag: "Hospitality", title: "Transit Guest Accommodation", text: "Rest and shelter for labourers travelling between mission fields.", href: null, photo: photos.childrenMonrovia, icon: Home },
+  {
+    tag: "Prayer",
+    title: "Standing in the Gap",
+    text: "Prayer for co-labourers: claim an hour and carry a missionary before the Lord.",
+    href: "/pray",
+    photo: photos.communityCare,
+    icon: HandHeart,
+  },
+  {
+    tag: "Regular care",
+    title: "Adopt-a-Missionary",
+    text: "Regular or periodic care for a labourer and their family.",
+    href: "/give",
+    photo: photos.volunteersLagos,
+    icon: Users,
+  },
+  {
+    tag: "Crowdfunding",
+    title: "Contributive Support",
+    text: "Many partners give toward one real, checked need until it is met.",
+    href: "/needs",
+    photo: photos.foodBoxes,
+    icon: HeartHandshake,
+  },
+  {
+    tag: "One-off",
+    title: "Gifts",
+    text: "A one-off gift, in cash or in kind, where it's needed most.",
+    href: "/give",
+    photo: photos.aidPackages,
+    icon: Gift,
+  },
+  {
+    tag: "Hospitality",
+    title: "Transit Guest Accommodation",
+    text: "Rest and shelter for labourers travelling between mission fields.",
+    href: null,
+    photo: photos.childrenMonrovia,
+    icon: Home,
+  },
 ] as const;
 
 export function WaysCarousel() {
@@ -48,7 +83,7 @@ export function WaysCarousel() {
 
       <div
         ref={track}
-        className="mt-6 flex snap-x snap-mandatory scroll-px-5 gap-5 overflow-x-auto scroll-smooth px-5 pb-4 [scrollbar-width:none] sm:scroll-px-8 sm:px-8 lg:scroll-px-[max(3rem,calc((100vw_-_90rem)/2_+_3rem))] lg:px-[max(3rem,calc((100vw_-_90rem)/2_+_3rem))] [&::-webkit-scrollbar]:hidden"
+        className="mt-6 flex snap-x snap-mandatory scroll-px-5 [scrollbar-width:none] gap-5 overflow-x-auto scroll-smooth px-5 pb-4 sm:scroll-px-8 sm:px-8 lg:scroll-px-[max(3rem,calc((100vw_-_90rem)/2_+_3rem))] lg:px-[max(3rem,calc((100vw_-_90rem)/2_+_3rem))] [&::-webkit-scrollbar]:hidden"
       >
         {TIERS.map((w) => (
           <article

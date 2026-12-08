@@ -47,12 +47,17 @@ export default async function NeedPage({ params }: { params: Promise<Params> }) 
     <>
       <TopPanel>
         <div className="space-y-5 px-5 pt-4 pb-12 sm:px-8 sm:pt-8">
-          <Link href="/needs" className="inline-flex items-center gap-1.5 text-sm font-semibold text-aqua hover:text-white">
+          <Link
+            href="/needs"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-aqua hover:text-white"
+          >
             <ArrowLeft className="size-4" aria-hidden /> All needs
           </Link>
           <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
             <span className="rounded-full bg-white px-2.5 py-1 font-mono text-night">{need.code}</span>
-            <span className="rounded-full border border-white/30 px-2.5 py-1 text-white">{categoryLabels[need.category]}</span>
+            <span className="rounded-full border border-white/30 px-2.5 py-1 text-white">
+              {categoryLabels[need.category]}
+            </span>
             {need.urgency !== "NORMAL" && (
               <span className="rounded-full bg-give-700 px-2.5 py-1 text-white">
                 {need.urgency === "CRITICAL" ? "Critical" : "Urgent"}
@@ -61,7 +66,9 @@ export default async function NeedPage({ params }: { params: Promise<Params> }) 
           </div>
           <h1 className="max-w-3xl text-4xl leading-[1.05] text-white sm:text-6xl">{need.title}</h1>
           <p className="flex flex-wrap items-center gap-x-5 gap-y-1 text-white/70">
-            <span className="flex items-center gap-1.5"><MapPin className="size-4" aria-hidden /> {need.region.name}</span>
+            <span className="flex items-center gap-1.5">
+              <MapPin className="size-4" aria-hidden /> {need.region.name}
+            </span>
             {need.missionary && <span>For {need.missionary.publicName}</span>}
           </p>
         </div>
@@ -73,7 +80,9 @@ export default async function NeedPage({ params }: { params: Promise<Params> }) 
             <div className="rounded-[var(--radius-card)] bg-surface p-5 sm:p-6">
               <div className="flex flex-wrap items-end justify-between gap-3">
                 <p className="tabular text-ink-900">
-                  <span className="font-display text-4xl font-semibold">{formatMinor(need.raisedMinor, need.currency)}</span>
+                  <span className="font-display text-4xl font-semibold">
+                    {formatMinor(need.raisedMinor, need.currency)}
+                  </span>
                   <span className="ml-2 text-ink-500">raised of {formatMinor(need.targetMinor, need.currency)}</span>
                 </p>
                 <span className="tabular font-display text-2xl font-semibold text-night">{need.percent}%</span>
@@ -82,7 +91,9 @@ export default async function NeedPage({ params }: { params: Promise<Params> }) 
                 <ProgressBar percent={need.percent} label={`${need.percent}% funded`} />
               </div>
               <p className="mt-3 flex flex-wrap gap-5 text-sm">
-                <span className="flex items-center gap-1.5"><Users className="size-4" aria-hidden /> {need.contributorCount} givers</span>
+                <span className="flex items-center gap-1.5">
+                  <Users className="size-4" aria-hidden /> {need.contributorCount} givers
+                </span>
                 {left !== null && need.percent < 100 && (
                   <span className="flex items-center gap-1.5">
                     <Clock className="size-4" aria-hidden /> {left > 0 ? `${left} days left` : "Deadline passed"}
@@ -125,7 +136,9 @@ export default async function NeedPage({ params }: { params: Promise<Params> }) 
                   </div>
                 ))
               ) : (
-                <p className="text-ink-500">When this need is met, you'll see photos and a thank-you from the field here.</p>
+                <p className="text-ink-500">
+                  When this need is met, you’ll see photos and a thank-you from the field here.
+                </p>
               )}
             </section>
           </article>

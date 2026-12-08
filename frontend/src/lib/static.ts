@@ -1,7 +1,6 @@
 // Static preview build (GitHub Pages): pages are rendered once at build time from the
 // sample data, served under a sub-path, with no API behind them.
-export const STATIC_EXPORT =
-  process.env.STATIC_EXPORT === "true" || process.env.NEXT_PUBLIC_STATIC_EXPORT === "true";
+export const STATIC_EXPORT = process.env.STATIC_EXPORT === "true" || process.env.NEXT_PUBLIC_STATIC_EXPORT === "true";
 
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 

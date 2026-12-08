@@ -1,8 +1,7 @@
 import { STATIC_EXPORT } from "@/lib/static";
 import type { Problem } from "./types";
 
-const SERVER_BASE =
-  process.env.API_URL ?? process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api/v1";
+const SERVER_BASE = process.env.API_URL ?? process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api/v1";
 const BROWSER_BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api/v1";
 
 export class ApiError extends Error {
@@ -26,10 +25,7 @@ async function parse<T>(res: Response): Promise<T> {
 }
 
 /** Server-side GET with ISR caching. Use in Server Components. */
-export async function apiGet<T>(
-  path: string,
-  opts: { revalidate?: number; tags?: string[] } = {},
-): Promise<T> {
+export async function apiGet<T>(path: string, opts: { revalidate?: number; tags?: string[] } = {}): Promise<T> {
   const res = await fetch(`${SERVER_BASE}${path}`, {
     next: { revalidate: opts.revalidate ?? 60, tags: opts.tags },
     headers: { Accept: "application/json" },

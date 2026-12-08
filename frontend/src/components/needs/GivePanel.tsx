@@ -17,7 +17,10 @@ export function GivePanel({ need }: { need: NeedDetail }) {
     const quarter = (BigInt(need.targetMinor) / 4n / 100_000n) * 100_000n; // round to ₦1,000
     const half = (BigInt(need.targetMinor) / 2n / 100_000n) * 100_000n;
     return [
-      ...PRESETS_MAJOR.map((m) => ({ label: formatMinor((BigInt(m) * 100n).toString(), need.currency), minor: BigInt(m) * 100n })),
+      ...PRESETS_MAJOR.map((m) => ({
+        label: formatMinor((BigInt(m) * 100n).toString(), need.currency),
+        minor: BigInt(m) * 100n,
+      })),
       { label: "25%", minor: quarter },
       { label: "50%", minor: half },
       { label: "Fund the remainder", minor: available },
@@ -73,11 +76,7 @@ export function GivePanel({ need }: { need: NeedDetail }) {
                   ? "border-brand bg-brand text-white"
                   : "border-line text-ink-900 hover:border-brand",
                 // fixed amounts: 3 per row · percentages: 2 per row · remainder: full row
-                o.label === "Fund the remainder"
-                  ? "col-span-6"
-                  : o.label.endsWith("%")
-                    ? "col-span-3"
-                    : "col-span-2",
+                o.label === "Fund the remainder" ? "col-span-6" : o.label.endsWith("%") ? "col-span-3" : "col-span-2",
               )}
             >
               {o.label}

@@ -21,7 +21,14 @@ const MANDATE = [
   "Gather up saints that will minister to the Lord in intercessory prayers and worship, and minister to the needs of full-time servants in non-denominational mission fields and ministries.",
   "Dispel territorial darkness across the nations and set at liberty people groups in every nation, tribe, and tongue.",
 ];
-const SCRIPTURES = ["Psalm 50:5", "John 4:23–24", "Luke 8:1–3", "Matthew 27:57–60", "Colossians 4:12–13", "Matthew 4:15–16"];
+const SCRIPTURES = [
+  "Psalm 50:5",
+  "John 4:23–24",
+  "Luke 8:1–3",
+  "Matthew 27:57–60",
+  "Colossians 4:12–13",
+  "Matthew 4:15–16",
+];
 
 const JOURNEY = [
   {
@@ -52,11 +59,18 @@ export default async function AboutPage() {
   return (
     <>
       <TopPanel photo={photos.communityCare} photoPosition="50% 35%">
-        <PageIntro eyebrow="About us" title={<>Heralding the light of His glory <em>in the nations</em></>}>
+        <PageIntro
+          eyebrow="About us"
+          title={
+            <>
+              Heralding the light of His glory <em>in the nations</em>
+            </>
+          }
+        >
           <p>
-            Joint Labourers In Christ Int’l (JLICI) is a non-denominational Christian organization committed to equipping
-            the saints (co-labourers) in God’s service and supporting their necessities: the everyday needs of co-labourers
-            in the field.
+            Joint Labourers In Christ Int’l (JLICI) is a non-denominational Christian organization committed to
+            equipping the saints (co-labourers) in God’s service and supporting their necessities: the everyday needs of
+            co-labourers in the field.
           </p>
         </PageIntro>
       </TopPanel>
@@ -70,8 +84,8 @@ export default async function AboutPage() {
               Understanding the heart of <em>Joint Labourers</em>
             </h2>
             <p className="text-lg">
-              We are not a church or a denominational entity, but we belong to the Church, the body of Christ, with a mandate
-              to equip the saints together for souls.
+              We are not a church or a denominational entity, but we belong to the Church, the body of Christ, with a
+              mandate to equip the saints together for souls.
             </p>
             <figure className="rounded-[var(--radius-card)] bg-night p-7 text-white">
               <Quote className="size-7 text-aqua" aria-hidden />
@@ -97,7 +111,13 @@ export default async function AboutPage() {
       {/* ── Mandate ────────────────────────────────────────────────── */}
       <section className="wrap mt-24" aria-labelledby="mandate-title">
         <div className="relative isolate overflow-hidden rounded-[var(--radius-panel)] bg-night p-7 text-white sm:p-12">
-          <Image src="/images/illustrations/isaiah-62-6.jpg" alt="" fill sizes="100vw" className="-z-10 object-cover opacity-10" />
+          <Image
+            src="/images/illustrations/isaiah-62-6.jpg"
+            alt=""
+            fill
+            sizes="100vw"
+            className="-z-10 object-cover opacity-10"
+          />
           <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
             <div className="space-y-5">
               <Eyebrow onDark>The mandate</Eyebrow>
@@ -106,7 +126,10 @@ export default async function AboutPage() {
               </h2>
               <div className="flex flex-wrap gap-2 pt-2">
                 {SCRIPTURES.map((s) => (
-                  <span key={s} className="flex items-center gap-1.5 rounded-full border border-white/25 px-3 py-1 text-xs text-white/85">
+                  <span
+                    key={s}
+                    className="flex items-center gap-1.5 rounded-full border border-white/25 px-3 py-1 text-xs text-white/85"
+                  >
                     <BookOpen className="size-3.5 text-aqua" aria-hidden /> {s}
                   </span>
                 ))}
@@ -133,8 +156,8 @@ export default async function AboutPage() {
             </span>
             <h2 className="mt-6 text-3xl">Our mission</h2>
             <p className="mt-3 font-display text-xl leading-snug text-ink-900">
-              To advance the gospel of Jesus Christ on the earth as co-labourers with Him; fellow soldiers, companions, and
-              messengers of His servants in the nations.
+              To advance the gospel of Jesus Christ on the earth as co-labourers with Him; fellow soldiers, companions,
+              and messengers of His servants in the nations.
             </p>
           </article>
           <article className="rounded-[var(--radius-card)] bg-aqua-50 p-8 sm:p-10">
@@ -143,8 +166,9 @@ export default async function AboutPage() {
             </span>
             <h2 className="mt-6 text-3xl">Our vision</h2>
             <p className="mt-3 font-display text-xl leading-snug text-ink-900">
-              To inspire a continuous flow of multigenerational labourers in the Lord’s field who faithfully finish their
-              missions on earth, trusting the Lord of the harvest for a fruitful seed in every people group across the nations.
+              To inspire a continuous flow of multigenerational labourers in the Lord’s field who faithfully finish
+              their missions on earth, trusting the Lord of the harvest for a fruitful seed in every people group across
+              the nations.
             </p>
           </article>
         </div>
@@ -183,8 +207,8 @@ export default async function AboutPage() {
               Faithful with <em>every gift</em>
             </h2>
             <p className="text-lg">
-              Every need is checked by a field coordinator before it is published, every gift is recorded, and every funded
-              need ends with a report from the field that givers can see.
+              Every need is checked by a field coordinator before it is published, every gift is recorded, and every
+              funded need ends with a report from the field that givers can see.
             </p>
             <ButtonLink href="/needs" variant="night" arrow>
               See the needs
@@ -201,7 +225,10 @@ export default async function AboutPage() {
                       <span className="tabular font-semibold text-ink-900">{item.percent}%</span>
                     </div>
                     <div className="mt-2 h-2.5 rounded-full bg-surface">
-                      <div className="h-full rounded-full bg-gradient-to-r from-brand to-aqua" style={{ width: `${item.percent}%` }} />
+                      <div
+                        className="h-full rounded-full bg-gradient-to-r from-brand to-aqua"
+                        style={{ width: `${item.percent}%` }}
+                      />
                     </div>
                   </li>
                 ))}
@@ -222,7 +249,10 @@ export default async function AboutPage() {
         </div>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           <article className="rounded-[var(--radius-card)] bg-surface p-3">
-            <div className="flex aspect-square items-center justify-center rounded-2xl bg-night font-display text-5xl text-white" aria-hidden>
+            <div
+              className="flex aspect-square items-center justify-center rounded-2xl bg-night font-display text-5xl text-white"
+              aria-hidden
+            >
               WS
             </div>
             <div className="p-3 pt-5">
@@ -232,7 +262,9 @@ export default async function AboutPage() {
           </article>
           <article className="flex flex-col justify-center rounded-[var(--radius-card)] border border-dashed border-line p-6 text-ink-500 lg:col-span-3">
             <p className="font-display text-xl text-ink-900">Board and leadership profiles</p>
-            <p className="mt-2 text-sm">Photos and short biographies of the trustees and leadership team will appear here.</p>
+            <p className="mt-2 text-sm">
+              Photos and short biographies of the trustees and leadership team will appear here.
+            </p>
           </article>
         </div>
       </section>
@@ -245,7 +277,9 @@ export default async function AboutPage() {
             <h2 id="calling-title" className="text-4xl leading-tight sm:text-5xl">
               The Lord of the Harvest is <em>counting on you</em>
             </h2>
-            <p className="text-lg">Pray, give, adopt a missionary or open your home. There is a place for you in the field.</p>
+            <p className="text-lg">
+              Pray, give, adopt a missionary or open your home. There is a place for you in the field.
+            </p>
             <div className="flex flex-wrap gap-3">
               <ButtonLink href="/pray" variant="night" size="lg" arrow>
                 Pray with us

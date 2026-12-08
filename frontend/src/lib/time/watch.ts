@@ -12,11 +12,17 @@ export function formatShift(startsAt: string, endsAt: string, tz: string): strin
   const end = new Date(endsAt);
   if (isMultiDay(startsAt, endsAt)) {
     const lastDay = new Date(end.getTime() - 1); // end is exclusive
-    const d = (x: Date) => ordinal(Number(new Intl.DateTimeFormat("en-GB", { timeZone: tz, day: "numeric" }).format(x)));
+    const d = (x: Date) =>
+      ordinal(Number(new Intl.DateTimeFormat("en-GB", { timeZone: tz, day: "numeric" }).format(x)));
     const month = new Intl.DateTimeFormat("en-GB", { timeZone: tz, month: "short" }).format(lastDay);
     return `${d(start)} – ${d(lastDay)} ${month}`;
   }
-  const day = new Intl.DateTimeFormat("en-GB", { timeZone: tz, weekday: "short", day: "numeric", month: "short" }).format(start);
+  const day = new Intl.DateTimeFormat("en-GB", {
+    timeZone: tz,
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+  }).format(start);
   const t = (x: Date) =>
     new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(x);
   return `${day} · ${t(start)} – ${t(end)}`;
@@ -36,7 +42,11 @@ function ordinal(n: number): string {
 
 /** Minimal iCalendar file so people can add their shifts to any calendar app. */
 export function toIcs(title: string, slots: { roundLabel: string; startsAt: string; endsAt: string }[]): string {
-  const stamp = (d: string) => new Date(d).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  const stamp = (d: string) =>
+    new Date(d)
+      .toISOString()
+      .replace(/[-:]/g, "")
+      .replace(/\.\d{3}/, "");
   const now = stamp(new Date().toISOString());
   const clean = (s: string) => s.replace(/[,;\\]/g, " ");
   const events = slots.map((s, i) =>
@@ -51,5 +61,7 @@ export function toIcs(title: string, slots: { roundLabel: string; startsAt: stri
       "END:VEVENT",
     ].join("\r\n"),
   );
-  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//JLICI//Prayer Watch//EN", ...events, "END:VCALENDAR"].join("\r\n");
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//JLICI//Prayer Watch//EN", ...events, "END:VCALENDAR"].join(
+    "\r\n",
+  );
 }

@@ -20,10 +20,7 @@ export function activeHub(hubs: PrayerHubConfig[], now: Date): PrayerHubConfig {
   return hubs.find((h) => h.watchStartUtc <= m && m < h.watchEndUtc) ?? hubs[0]!;
 }
 
-export function nextHandover(
-  hubs: PrayerHubConfig[],
-  now: Date,
-): { next: PrayerHubConfig; msUntil: number } {
+export function nextHandover(hubs: PrayerHubConfig[], now: Date): { next: PrayerHubConfig; msUntil: number } {
   const sorted = [...hubs].sort((a, b) => a.watchStartUtc - b.watchStartUtc);
   const current = activeHub(sorted, now);
   const next = sorted[(sorted.indexOf(current) + 1) % sorted.length]!;

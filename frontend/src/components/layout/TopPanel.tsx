@@ -24,7 +24,12 @@ export function TopPanel({
 }) {
   return (
     <div>
-      <div className={clsx("relative isolate overflow-hidden rounded-b-[var(--radius-panel)] bg-night text-white", className)}>
+      <div
+        className={clsx(
+          "relative isolate overflow-hidden rounded-b-[var(--radius-panel)] bg-night text-white",
+          className,
+        )}
+      >
         {photo ? (
           <>
             <Image
@@ -36,11 +41,20 @@ export function TopPanel({
               className="-z-10 object-cover"
               style={{ objectPosition: photoPosition }}
             />
-            <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-night/95 via-night/75 to-night/20" />
-            <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-gradient-to-t from-night/80 to-transparent" />
+            <div
+              aria-hidden
+              className="absolute inset-0 -z-10 bg-gradient-to-r from-night/95 via-night/75 to-night/20"
+            />
+            <div
+              aria-hidden
+              className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-gradient-to-t from-night/80 to-transparent"
+            />
           </>
         ) : (
-          <div aria-hidden className="pointer-events-none absolute -top-40 -right-40 -z-10 size-[28rem] rounded-full bg-brand/30 blur-3xl" />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -top-40 -right-40 -z-10 size-[28rem] rounded-full bg-brand/30 blur-3xl"
+          />
         )}
         <Header />
         <div className="relative mx-auto max-w-[90rem]">{children}</div>

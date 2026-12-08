@@ -1,14 +1,6 @@
 import clsx from "clsx";
 
-export function ProgressBar({
-  percent,
-  label,
-  size = "md",
-}: {
-  percent: number;
-  label: string;
-  size?: "sm" | "md";
-}) {
+export function ProgressBar({ percent, label, size = "md" }: { percent: number; label: string; size?: "sm" | "md" }) {
   const funded = percent >= 100;
   return (
     <div

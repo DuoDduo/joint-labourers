@@ -14,7 +14,8 @@ import { DEFAULT_HUBS } from "@/lib/time/hubs";
 
 export const metadata: Metadata = {
   title: "Prayer network",
-  description: "A 24-hour prayer relay across Sydney, Lagos, New York and Vancouver. Claim a weekly hour in your own time zone.",
+  description:
+    "A 24-hour prayer relay across Sydney, Lagos, New York and Vancouver. Claim a weekly hour in your own time zone.",
 };
 
 export const revalidate = 60;
@@ -83,10 +84,12 @@ export default async function PrayPage() {
 
         <section aria-labelledby="watch-title" className="grid gap-8 md:grid-cols-[1fr_1fr_1fr]">
           <div className="space-y-3 md:col-span-1">
-            <h2 id="watch-title" className="text-3xl">Arise, watch and pray</h2>
+            <h2 id="watch-title" className="text-3xl">
+              Arise, watch and pray
+            </h2>
             <p>
-              Times follow each city's own clock, including summer time where it applies, so your hour stays the same on your
-              watch all year.
+              Times follow each city’s own clock, including summer time where it applies, so your hour stays the same on
+              your watch all year.
             </p>
           </div>
           <ScriptureCard item={illustration("matthew-26-41-watch.jpg")} sizes="(min-width: 768px) 360px, 100vw" />

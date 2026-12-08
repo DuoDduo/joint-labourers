@@ -18,7 +18,9 @@ export function ScriptureCard({
   className?: string;
 }) {
   return (
-    <figure className={clsx("overflow-hidden rounded-[var(--radius-card)] bg-white shadow-[var(--shadow-card)]", className)}>
+    <figure
+      className={clsx("overflow-hidden rounded-[var(--radius-card)] bg-white shadow-[var(--shadow-card)]", className)}
+    >
       <Image
         src={`/images/illustrations/${item.file}`}
         alt={item.alt}

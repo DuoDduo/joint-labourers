@@ -1,0 +1,63 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+// The Milestone 1 review pages. Each must load, show its heading, stay inside the
+// viewport on phones, log no errors, and have no serious accessibility violations.
+const pages = [
+  { path: "/", heading: /Equipping the saints/i },
+  { path: "/about/", heading: /./ },
+  { path: "/gallery/", heading: /./ },
+  { path: "/needs/", heading: /Real needs/i },
+  { path: "/pray/", heading: /./ },
+  { path: "/pray/watches/", heading: /./ },
+  { path: "/give/", heading: /Give/i },
+];
+
+for (const { path, heading } of pages) {
+  test(`${path} renders cleanly`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+
+    await page.goto(path);
+    await expect(page.locator("h1").first()).toHaveText(heading);
+
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow, "page scrolls sideways").toBeLessThanOrEqual(1);
+
+    const { violations } = await new AxeBuilder({ page }).analyze();
+    const serious = violations
+      .filter((v) => v.impact === "serious" || v.impact === "critical")
+      .map((v) => `${v.id}: ${v.nodes.length} node(s) – ${v.help}`);
+    expect(serious, serious.join("\n")).toEqual([]);
+
+    expect(errors.filter((e) => !/favicon|Failed to load resource/.test(e))).toEqual([]);
+  });
+}
+
+test("fund a need: board → detail → give panel", async ({ page }) => {
+  await page.goto("/needs/");
+  const first = page.locator('a[href*="/needs/JLN-"]').first();
+  await first.click();
+  await expect(page).toHaveURL(/\/needs\/JLN-\d+/);
+  await expect(page.getByText(/Fund the remainder/i).first()).toBeVisible();
+});
+
+test("prayer watch detail lists shifts", async ({ page }) => {
+  await page.goto("/pray/watches/");
+  await page.locator('a[href*="/pray/watches/"]').first().click();
+  await expect(page).toHaveURL(/\/pray\/watches\/[a-z0-9-]+/);
+  await expect(page.locator("h1")).toBeVisible();
+});
+
+test("gallery lightbox opens and closes with Escape", async ({ page }) => {
+  await page.goto("/gallery/");
+  await page
+    .getByRole("button", { name: /View full size/ })
+    .first()
+    .click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+});

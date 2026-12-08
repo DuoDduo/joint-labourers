@@ -20,23 +20,25 @@ const staticConfig: NextConfig = {
   images: { loader: "custom", loaderFile: "./src/lib/image-loader.ts" },
 };
 
-const config: NextConfig = staticExport ? staticConfig : {
-  reactStrictMode: true,
-  poweredByHeader: false,
-  images: { formats: ["image/avif", "image/webp"] },
-  async headers() {
-    return [
-      {
-        source: "/:path*",
-        headers: [
-          { key: "X-Content-Type-Options", value: "nosniff" },
-          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          { key: "X-Frame-Options", value: "DENY" },
-          ...(noindex ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] : []),
-        ],
+const config: NextConfig = staticExport
+  ? staticConfig
+  : {
+      reactStrictMode: true,
+      poweredByHeader: false,
+      images: { formats: ["image/avif", "image/webp"] },
+      async headers() {
+        return [
+          {
+            source: "/:path*",
+            headers: [
+              { key: "X-Content-Type-Options", value: "nosniff" },
+              { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+              { key: "X-Frame-Options", value: "DENY" },
+              ...(noindex ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] : []),
+            ],
+          },
+        ];
       },
-    ];
-  },
-};
+    };
 
 export default config;

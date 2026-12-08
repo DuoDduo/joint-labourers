@@ -13,7 +13,8 @@ import type { ImpactStats, NeedCard as Need, Page, Region } from "@/lib/api/type
 
 export const metadata: Metadata = {
   title: "Missionary needs",
-  description: "Real, checked needs from missionaries in the field. Give any amount; many partners meet one need together.",
+  description:
+    "Real, checked needs from missionaries in the field. Give any amount; many partners meet one need together.",
 };
 
 type Search = { category?: string; region?: string; almostThere?: string; status?: string };
@@ -61,11 +62,14 @@ export default async function NeedsPage({ searchParams }: { searchParams: Promis
         >
           <p>
             Each need is specific, costed and checked by our field coordinators. Give any amount. When many give, the
-            need is met, and you'll see the proof.
+            need is met, and you’ll see the proof.
           </p>
           {stats && (
             <p className="tabular mt-4 inline-flex rounded-full bg-white/10 px-4 py-2 text-base text-white">
-              <strong className="mr-1.5 text-aqua">{stats.needsMetThisYear} of {stats.needsTotalThisYear}</strong> needs met this year
+              <strong className="mr-1.5 text-aqua">
+                {stats.needsMetThisYear} of {stats.needsTotalThisYear}
+              </strong>{" "}
+              needs met this year
             </p>
           )}
         </PageIntro>
@@ -74,14 +78,23 @@ export default async function NeedsPage({ searchParams }: { searchParams: Promis
       <div className="wrap py-10">
         <nav aria-label="Filter needs" className="mb-8 space-y-3">
           <div className="flex flex-wrap gap-2">
-            <Chip href={link({ status: undefined })} active={status === "live"}>Open needs</Chip>
-            <Chip href={link({ status: "fulfilled", almostThere: undefined })} active={status === "fulfilled"}>Met needs</Chip>
-            <Chip href={link({ almostThere: sp.almostThere === "true" ? undefined : "true", status: undefined })} active={sp.almostThere === "true"}>
+            <Chip href={link({ status: undefined })} active={status === "live"}>
+              Open needs
+            </Chip>
+            <Chip href={link({ status: "fulfilled", almostThere: undefined })} active={status === "fulfilled"}>
+              Met needs
+            </Chip>
+            <Chip
+              href={link({ almostThere: sp.almostThere === "true" ? undefined : "true", status: undefined })}
+              active={sp.almostThere === "true"}
+            >
               Almost there (75%+)
             </Chip>
           </div>
           <div className="flex flex-wrap gap-2">
-            <Chip href={link({ category: undefined })} active={!sp.category} subtle>All categories</Chip>
+            <Chip href={link({ category: undefined })} active={!sp.category} subtle>
+              All categories
+            </Chip>
             {["MEDICAL", "EDUCATION", "HOUSING", "TRANSPORT", "FOOD_UPKEEP", "MINISTRY_EQUIPMENT"].map((c) => (
               <Chip key={c} href={link({ category: c })} active={sp.category === c} subtle>
                 {categoryLabels[c]}
@@ -89,7 +102,9 @@ export default async function NeedsPage({ searchParams }: { searchParams: Promis
             ))}
           </div>
           <div className="flex flex-wrap gap-2">
-            <Chip href={link({ region: undefined })} active={!sp.region} subtle>All regions</Chip>
+            <Chip href={link({ region: undefined })} active={!sp.region} subtle>
+              All regions
+            </Chip>
             {regions.map((r) => (
               <Chip key={r.slug} href={link({ region: r.slug })} active={sp.region === r.slug} subtle>
                 {r.name}
@@ -108,7 +123,11 @@ export default async function NeedsPage({ searchParams }: { searchParams: Promis
           <div className="rounded-[var(--radius-card)] bg-surface p-10 text-center">
             <p className="font-display text-2xl text-ink-900">No needs match these filters right now.</p>
             <p className="mt-2">
-              You can still give to the <Link className="font-semibold text-brand underline" href="/give">Missionary Care Fund</Link>.
+              You can still give to the{" "}
+              <Link className="font-semibold text-brand underline" href="/give">
+                Missionary Care Fund
+              </Link>
+              .
             </p>
           </div>
         )}
@@ -117,7 +136,17 @@ export default async function NeedsPage({ searchParams }: { searchParams: Promis
   );
 }
 
-function Chip({ href, active, subtle, children }: { href: string; active: boolean; subtle?: boolean; children: React.ReactNode }) {
+function Chip({
+  href,
+  active,
+  subtle,
+  children,
+}: {
+  href: string;
+  active: boolean;
+  subtle?: boolean;
+  children: React.ReactNode;
+}) {
   return (
     <Link
       href={href}

@@ -1,6 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, Check, Clock4, Globe2, HandHeart, Lightbulb, ShieldCheck, UserRound } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  Check,
+  Clock4,
+  Globe2,
+  HandHeart,
+  Lightbulb,
+  ShieldCheck,
+  UserRound,
+} from "lucide-react";
 
 import { WaysCarousel } from "@/components/home/WaysCarousel";
 import { Eyebrow, TopPanel } from "@/components/layout/TopPanel";
@@ -22,8 +32,14 @@ const OUTREACH = [
 ];
 
 const HOUR_OF_PRAYER = [
-  { title: "Intercessory prayers for the nations", text: "Carried by partners in Sydney, Lagos, New York and Vancouver." },
-  { title: "Uncoordinated 24×7 prayer on the hour", text: "Claim any hour of the week and pray in your own time zone." },
+  {
+    title: "Intercessory prayers for the nations",
+    text: "Carried by partners in Sydney, Lagos, New York and Vancouver.",
+  },
+  {
+    title: "Uncoordinated 24×7 prayer on the hour",
+    text: "Claim any hour of the week and pray in your own time zone.",
+  },
   { title: "Quarterly 24-hour cycle", text: "Eight 3-hour shifts, passed around the world in one day." },
 ];
 
@@ -65,14 +81,17 @@ export default async function HomePage() {
               Equipping the saints together <em>for souls</em>
             </h1>
             <p className="max-w-xl text-base text-white/80 sm:text-lg">
-              Together we will advance the gospel of Jesus Christ on the earth as co-labourers with Him; fellow soldiers,
-              companions and messengers of His servants in the nations.
+              Together we will advance the gospel of Jesus Christ on the earth as co-labourers with Him; fellow
+              soldiers, companions and messengers of His servants in the nations.
             </p>
             <div className="flex flex-wrap items-center gap-5">
               <ButtonLink href="/#who-we-are" variant="accent" size="lg" arrow>
                 Who we are
               </ButtonLink>
-              <Link href="/needs" className="inline-flex items-center gap-1 font-semibold text-white underline underline-offset-4 hover:text-aqua">
+              <Link
+                href="/needs"
+                className="inline-flex items-center gap-1 font-semibold text-white underline underline-offset-4 hover:text-aqua"
+              >
                 Fund a need <ArrowUpRight className="size-4" aria-hidden />
               </Link>
             </div>
@@ -97,12 +116,25 @@ export default async function HomePage() {
                 <p className="text-xs text-white/75">Weekly prayer hours covered</p>
                 <div className="mt-3 flex -space-x-2">
                   {["isaiah-62-6.jpg", "ephesians-6-18.jpg", "habakkuk-2-1.jpg", "ezekiel-22-30.jpg"].map((f) => (
-                    <Image key={f} src={`/images/illustrations/${f}`} alt="" width={64} height={64} className="size-8 rounded-full object-cover ring-2 ring-night" />
+                    <Image
+                      key={f}
+                      src={`/images/illustrations/${f}`}
+                      alt=""
+                      width={64}
+                      height={64}
+                      className="size-8 rounded-full object-cover ring-2 ring-night"
+                    />
                   ))}
                 </div>
               </div>
               <div className="relative size-28 shrink-0 overflow-hidden rounded-xl">
-                <Image src="/images/illustrations/matthew-26-41-watch.jpg" alt={illustration("matthew-26-41-watch.jpg").alt} fill sizes="112px" className="object-cover" />
+                <Image
+                  src="/images/illustrations/matthew-26-41-watch.jpg"
+                  alt={illustration("matthew-26-41-watch.jpg").alt}
+                  fill
+                  sizes="112px"
+                  className="object-cover"
+                />
                 <span className="absolute inset-x-1.5 bottom-1.5 rounded-full bg-white/90 py-0.5 text-center text-[10px] font-semibold text-night">
                   Hour of prayer
                 </span>
@@ -121,7 +153,13 @@ export default async function HomePage() {
           <div className="space-y-4">
             <Eyebrow>Who we are</Eyebrow>
             <div className="relative h-64 overflow-hidden rounded-[var(--radius-card)] lg:h-72">
-              <Image src={photos.volunteersLagos.src} alt={photos.volunteersLagos.alt} fill sizes="440px" className="object-cover" />
+              <Image
+                src={photos.volunteersLagos.src}
+                alt={photos.volunteersLagos.alt}
+                fill
+                sizes="440px"
+                className="object-cover"
+              />
             </div>
           </div>
           <div className="space-y-7 lg:pt-8">
@@ -129,15 +167,18 @@ export default async function HomePage() {
               Our mandate, vision <em>and mission</em>
             </h2>
             <p className="font-display text-2xl leading-snug text-ink-900 sm:text-[1.7rem]">
-              Joint Labourers in Christ Int’l (JLICI) is a non-denominational Christian organization committed to equipping
-              the saints (co-labourers) in God’s service and supporting their necessities: everyday needs of co-labourers in
-              the field.
+              Joint Labourers in Christ Int’l (JLICI) is a non-denominational Christian organization committed to
+              equipping the saints (co-labourers) in God’s service and supporting their necessities: everyday needs of
+              co-labourers in the field.
             </p>
             <div className="flex flex-wrap items-center gap-5">
               <ButtonLink href="/needs" variant="night" arrow>
                 See the needs
               </ButtonLink>
-              <Link href="/about" className="inline-flex items-center gap-1 font-semibold text-ink-900 underline underline-offset-4 hover:text-brand">
+              <Link
+                href="/about"
+                className="inline-flex items-center gap-1 font-semibold text-ink-900 underline underline-offset-4 hover:text-brand"
+              >
                 Read more <ArrowUpRight className="size-4" aria-hidden />
               </Link>
             </div>
@@ -207,10 +248,17 @@ export default async function HomePage() {
         </div>
         <div className="grid gap-5 lg:grid-cols-[1.1fr_1fr]">
           <article className="relative isolate overflow-hidden rounded-[var(--radius-card)] bg-night p-8 text-white sm:p-10">
-            <Image src="/images/illustrations/exodus-32-10.jpg" alt="" fill sizes="600px" className="-z-10 object-cover opacity-20" />
+            <Image
+              src="/images/illustrations/exodus-32-10.jpg"
+              alt=""
+              fill
+              sizes="600px"
+              className="-z-10 object-cover opacity-20"
+            />
             <p className="font-display text-3xl leading-snug sm:text-4xl">
-              Intercessory prayers are core to our campaigns. At JLICI, <em className="font-serif text-aqua italic">no giving or act of service</em>{" "}
-              is acceptable without a commitment to pray.
+              Intercessory prayers are core to our campaigns. At JLICI,{" "}
+              <em className="font-serif text-aqua italic">no giving or act of service</em> is acceptable without a
+              commitment to pray.
             </p>
             <ButtonLink href="/pray" variant="accent" arrow className="mt-8">
               Claim a prayer hour
@@ -258,7 +306,9 @@ export default async function HomePage() {
 
       {/* ── Did you know? ────────────────────────────────────────────── */}
       <section className="wrap mt-24" aria-labelledby="dyk-title">
-        <h2 id="dyk-title" className="sr-only">Did you know?</h2>
+        <h2 id="dyk-title" className="sr-only">
+          Did you know?
+        </h2>
         <div className="grid gap-5 md:grid-cols-3">
           {DID_YOU_KNOW.map((fact, i) => (
             <article key={fact} className="flex flex-col rounded-[var(--radius-card)] border border-line p-7">
@@ -294,24 +344,42 @@ export default async function HomePage() {
               <div className="p-6">
                 <p className="text-sm text-ink-500">Step 01</p>
                 <h3 className="mt-2 text-2xl">Pick a real, checked need</h3>
-                <p className="mt-2 text-sm">Every need is costed and confirmed by a field coordinator before it goes live.</p>
+                <p className="mt-2 text-sm">
+                  Every need is costed and confirmed by a field coordinator before it goes live.
+                </p>
               </div>
               <div className="relative mt-auto min-h-64 flex-1">
-                <Image src="/images/illustrations/philippians-2-25.jpg" alt={illustration("philippians-2-25.jpg").alt} fill sizes="(min-width: 1024px) 440px, 100vw" className="object-cover object-top" />
+                <Image
+                  src="/images/illustrations/philippians-2-25.jpg"
+                  alt={illustration("philippians-2-25.jpg").alt}
+                  fill
+                  sizes="(min-width: 1024px) 440px, 100vw"
+                  className="object-cover object-top"
+                />
               </div>
             </article>
 
             <article className="rounded-[var(--radius-card)] bg-white p-6">
               <p className="text-sm text-ink-500">Step 02</p>
               <h3 className="mt-2 text-2xl">Give any amount</h3>
-              <p className="mt-2 text-sm">₦1,000 or the whole remainder. Card, USSD, bank transfer or mobile money, in seven currencies.</p>
+              <p className="mt-2 text-sm">
+                ₦1,000 or the whole remainder. Card, USSD, bank transfer or mobile money, in seven currencies.
+              </p>
               <div className="relative mx-auto mt-6 flex size-40 items-center justify-center" aria-hidden>
                 <span className="absolute inset-0 rounded-full bg-aqua-50" />
                 <span className="absolute inset-5 rounded-full bg-aqua-100" />
-                <span className="relative flex size-16 items-center justify-center rounded-full bg-night font-display text-xl font-semibold text-white">₦</span>
-                <span className="absolute top-3 -left-4 rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-night shadow">$25</span>
-                <span className="absolute -right-3 bottom-6 rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-night shadow">£20</span>
-                <span className="absolute -bottom-2 left-4 rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-night shadow">25%</span>
+                <span className="relative flex size-16 items-center justify-center rounded-full bg-night font-display text-xl font-semibold text-white">
+                  ₦
+                </span>
+                <span className="absolute top-3 -left-4 rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-night shadow">
+                  $25
+                </span>
+                <span className="absolute -right-3 bottom-6 rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-night shadow">
+                  £20
+                </span>
+                <span className="absolute -bottom-2 left-4 rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-night shadow">
+                  25%
+                </span>
               </div>
             </article>
 
@@ -319,10 +387,18 @@ export default async function HomePage() {
               <div className="p-6">
                 <p className="text-sm text-ink-500">Step 03</p>
                 <h3 className="mt-2 text-2xl">Many partners complete it</h3>
-                <p className="mt-2 text-sm">Gifts add up live. No need is ever over-funded; any extra goes to the Missionary Care Fund.</p>
+                <p className="mt-2 text-sm">
+                  Gifts add up live. No need is ever over-funded; any extra goes to the Missionary Care Fund.
+                </p>
               </div>
               <div className="relative mt-auto h-36">
-                <Image src={photos.foodBoxes.src} alt={photos.foodBoxes.alt} fill sizes="(min-width: 1024px) 440px, 100vw" className="object-cover" />
+                <Image
+                  src={photos.foodBoxes.src}
+                  alt={photos.foodBoxes.alt}
+                  fill
+                  sizes="(min-width: 1024px) 440px, 100vw"
+                  className="object-cover"
+                />
               </div>
             </article>
 
@@ -330,10 +406,13 @@ export default async function HomePage() {
               <div className="grid gap-6 sm:grid-cols-[1fr_auto] sm:items-center">
                 <div>
                   <p className="text-sm text-white/60">Step 04</p>
-                  <span className="mt-3 inline-block rounded-full bg-aqua px-3 py-1 text-xs font-semibold text-night">Proof guaranteed</span>
+                  <span className="mt-3 inline-block rounded-full bg-aqua px-3 py-1 text-xs font-semibold text-night">
+                    Proof guaranteed
+                  </span>
                   <h3 className="mt-3 text-2xl text-white">You see it was met</h3>
                   <p className="mt-2 max-w-sm text-sm text-white/75">
-                    Photos and a thank-you from the field reach every giver, and stay on the need's page for anyone to see.
+                    Photos and a thank-you from the field reach every giver, and stay on the need’s page for anyone to
+                    see.
                   </p>
                 </div>
                 <div className="w-64 rotate-[-3deg] rounded-2xl bg-white p-4 text-ink-900 shadow-xl" aria-hidden>
@@ -342,7 +421,9 @@ export default async function HomePage() {
                   <ul className="mt-3 space-y-2 text-sm">
                     {["Fully funded by 31 givers", "Funds sent to the field", "Photos from the field"].map((s) => (
                       <li key={s} className="flex items-center gap-2">
-                        <span className="flex size-5 items-center justify-center rounded-full bg-aqua text-night"><Check className="size-3" /></span>
+                        <span className="flex size-5 items-center justify-center rounded-full bg-aqua text-night">
+                          <Check className="size-3" />
+                        </span>
                         {s}
                       </li>
                     ))}
@@ -374,7 +455,9 @@ export default async function HomePage() {
             ))}
           </div>
         ) : (
-          <p className="rounded-[var(--radius-card)] bg-surface p-8 text-center">Needs will appear here once the API is running.</p>
+          <p className="rounded-[var(--radius-card)] bg-surface p-8 text-center">
+            Needs will appear here once the API is running.
+          </p>
         )}
       </section>
 

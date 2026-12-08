@@ -15,7 +15,10 @@ export function NeedCard({ need }: { need: Need }) {
 
   return (
     <article className="group flex flex-col rounded-[var(--radius-card)] bg-white p-2.5 shadow-[var(--shadow-card)] ring-1 ring-line">
-      <Link href={`/needs/${need.code}`} className="relative block aspect-[4/3] overflow-hidden rounded-[1.1rem] bg-surface">
+      <Link
+        href={`/needs/${need.code}`}
+        className="relative block aspect-[4/3] overflow-hidden rounded-[1.1rem] bg-surface"
+      >
         {need.coverImage && (
           <Image
             src={need.coverImage}
@@ -64,7 +67,9 @@ export function NeedCard({ need }: { need: Need }) {
           <div className="flex items-center justify-between text-xs text-ink-500">
             <span>of {formatMinor(need.targetMinor, need.currency)}</span>
             <span className="flex items-center gap-3">
-              <span className="flex items-center gap-1"><Users className="size-3.5" aria-hidden /> {need.contributorCount}</span>
+              <span className="flex items-center gap-1">
+                <Users className="size-3.5" aria-hidden /> {need.contributorCount}
+              </span>
               {left !== null && !funded && (
                 <span className="flex items-center gap-1">
                   <Clock className="size-3.5" aria-hidden /> {left > 0 ? `${left}d left` : "Ended"}

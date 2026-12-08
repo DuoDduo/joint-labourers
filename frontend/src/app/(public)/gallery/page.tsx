@@ -58,7 +58,17 @@ const CHAPTERS = [
 ];
 
 // ── Layout helpers ──────────────────────────────────────────────────────────
-function Kicker({ a, b, onDark = false, center = false }: { a: string; b: string; onDark?: boolean; center?: boolean }) {
+function Kicker({
+  a,
+  b,
+  onDark = false,
+  center = false,
+}: {
+  a: string;
+  b: string;
+  onDark?: boolean;
+  center?: boolean;
+}) {
   return (
     <p
       className={clsx(
@@ -123,12 +133,22 @@ export default function GalleryPage() {
         <div className="px-5 pt-12 sm:px-8 sm:pt-16 lg:px-12">
           <Kicker a="The gallery" b="A story in eighteen panels" onDark />
           <div className="mt-5">
-            <Staggered as="h1" size="xl" onDark first="A journey" second={<>through <em className="normal-case">the calling</em></>} />
+            <Staggered
+              as="h1"
+              size="xl"
+              onDark
+              first="A journey"
+              second={
+                <>
+                  through <em className="normal-case">the calling</em>
+                </>
+              }
+            />
           </div>
         </div>
 
         {/* Phones: a swipeable row of large panels */}
-        <div className="mt-10 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-10 [scrollbar-width:none] sm:hidden [&::-webkit-scrollbar]:hidden">
+        <div className="mt-10 flex snap-x snap-mandatory scroll-px-5 [scrollbar-width:none] gap-4 overflow-x-auto px-5 pb-10 sm:hidden [&::-webkit-scrollbar]:hidden">
           {PANORAMA.map((item) => (
             <div key={item.src} className="w-[78vw] max-w-[340px] shrink-0 snap-start">
               <Tile item={item} sizes="80vw" className="rounded-2xl shadow-2xl" />
@@ -143,7 +163,11 @@ export default function GalleryPage() {
             const tilt = ["rotateY(26deg)", "rotateY(12deg)", "none", "rotateY(-12deg)", "rotateY(-26deg)"][i];
             const size = ["h-60 lg:h-80", "h-52 lg:h-68", "h-56 lg:h-72", "h-52 lg:h-68", "h-60 lg:h-80"][i];
             return (
-              <div key={item.src} className="w-[19%] shrink-0" style={{ transform: tilt, transformStyle: "preserve-3d" }}>
+              <div
+                key={item.src}
+                className="w-[19%] shrink-0"
+                style={{ transform: tilt, transformStyle: "preserve-3d" }}
+              >
                 <Tile item={item} fill sizes="19vw" className={clsx("w-full rounded-xl shadow-2xl", size)} />
               </div>
             );
@@ -152,11 +176,14 @@ export default function GalleryPage() {
       </TopPanel>
 
       {/* Chapter index */}
-      <nav aria-label="Chapters" className="wrap -mt-6 relative z-10">
-        <ol className="flex snap-x gap-2 overflow-x-auto rounded-full bg-white p-2 shadow-[var(--shadow-card)] ring-1 ring-line [scrollbar-width:none] sm:justify-center">
+      <nav aria-label="Chapters" className="wrap relative z-10 -mt-6">
+        <ol className="flex snap-x [scrollbar-width:none] gap-2 overflow-x-auto rounded-full bg-white p-2 shadow-[var(--shadow-card)] ring-1 ring-line sm:justify-center">
           {CHAPTERS.map((c) => (
             <li key={c.id} className="shrink-0 snap-start">
-              <a href={`#${c.id}`} className="flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium whitespace-nowrap text-ink-900 hover:bg-surface">
+              <a
+                href={`#${c.id}`}
+                className="flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium whitespace-nowrap text-ink-900 hover:bg-surface"
+              >
                 <span className="font-serif text-brand italic">{c.n}</span> {c.title}
               </a>
             </li>
@@ -167,14 +194,19 @@ export default function GalleryPage() {
       {/* Intro: centred, staggered, with a fanned stack */}
       <section className="wrap mt-24 text-center" aria-labelledby="intro-title">
         <Kicker a="The series" b="Joint Labourers" center />
-        <h2 id="intro-title" className="mx-auto mt-5 max-w-3xl text-[2.1rem] leading-[1.05] uppercase sm:text-5xl lg:text-[3.4rem]">
+        <h2
+          id="intro-title"
+          className="mx-auto mt-5 max-w-3xl text-[2.1rem] leading-[1.05] uppercase sm:text-5xl lg:text-[3.4rem]"
+        >
           <span className="block sm:pr-[22%]">Eighteen panels,</span>
-          <span className="block sm:pl-[24%]"><em className="normal-case">one calling</em></span>
+          <span className="block sm:pl-[24%]">
+            <em className="normal-case">one calling</em>
+          </span>
         </h2>
         <p className="mx-auto mt-6 max-w-xl text-lg">
           Drawn for JLICI and kept from our first website, these panels follow a co-labourer from the moment God asks
-          <em> “who is available?”</em> to the day crowns are cast before His throne. Read them in order; each chapter is
-          a step of the same journey.
+          <em> “who is available?”</em> to the day crowns are cast before His throne. Read them in order; each chapter
+          is a step of the same journey.
         </p>
         <ButtonLink href="#the-call" variant="night" arrow className="mt-8">
           Begin the story
@@ -191,7 +223,11 @@ export default function GalleryPage() {
                 i === 2 && "right-[2%] rotate-[10deg]",
               )}
             >
-              <Tile item={item} sizes="(min-width: 640px) 240px, 45vw" className="rounded-2xl shadow-2xl ring-4 ring-white" />
+              <Tile
+                item={item}
+                sizes="(min-width: 640px) 240px, 45vw"
+                className="rounded-2xl shadow-2xl ring-4 ring-white"
+              />
             </div>
           ))}
         </div>
@@ -207,14 +243,18 @@ export default function GalleryPage() {
             </div>
           </div>
           <p className="text-lg lg:pb-2">
-            It begins with a question God is still asking: “I sought for a man among them… but I found none.” Before anyone
-            gives or goes, someone has to answer, for such a time as this.
+            It begins with a question God is still asking: “I sought for a man among them… but I found none.” Before
+            anyone gives or goes, someone has to answer, for such a time as this.
           </p>
         </div>
         <div className="mt-14 grid grid-cols-1 gap-10 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
           {CH1.map((item, i) => (
             <figure key={item.src} className={clsx(i % 2 === 1 && "lg:mt-16", i === 2 && "mt-0 lg:mt-6")}>
-              <Tile item={item} sizes="(min-width: 1024px) 300px, (min-width: 640px) 45vw, 100vw" className="rounded-[var(--radius-card)]" />
+              <Tile
+                item={item}
+                sizes="(min-width: 1024px) 300px, (min-width: 640px) 45vw, 100vw"
+                className="rounded-[var(--radius-card)]"
+              />
               <figcaption>
                 <Caption item={item} />
                 <p className="mt-1 line-clamp-2 text-sm text-ink-500">{item.alt}</p>
@@ -232,7 +272,12 @@ export default function GalleryPage() {
               <div>
                 <Kicker a="Chapter 02" b="Standing in the gap" onDark />
                 <div className="mt-5">
-                  <Staggered id="ch2-title" onDark first="Prayers that speak" second={<em className="normal-case">for the nations</em>} />
+                  <Staggered
+                    id="ch2-title"
+                    onDark
+                    first="Prayers that speak"
+                    second={<em className="normal-case">for the nations</em>}
+                  />
                 </div>
               </div>
               <ButtonLink href="/pray" variant="outline-light" arrow>
@@ -240,13 +285,17 @@ export default function GalleryPage() {
               </ButtonLink>
             </div>
             <p className="mt-6 max-w-2xl text-lg text-white/75">
-              Then the labourer kneels. At JLICI, prayer is not the back-up plan: no giving or act of service is accepted
-              without a commitment to pray, for America, Europe, Asia, Africa and Australia alike.
+              Then the labourer kneels. At JLICI, prayer is not the back-up plan: no giving or act of service is
+              accepted without a commitment to pray, for America, Europe, Asia, Africa and Australia alike.
             </p>
             <div className="mt-12 grid grid-cols-1 gap-10 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
               {CH2.map((item, i) => (
                 <figure key={item.src} className={clsx(i % 2 === 1 && "lg:mt-10")}>
-                  <Tile item={item} sizes="(min-width: 1024px) 300px, (min-width: 640px) 45vw, 100vw" className="rounded-2xl" />
+                  <Tile
+                    item={item}
+                    sizes="(min-width: 1024px) 300px, (min-width: 640px) 45vw, 100vw"
+                    className="rounded-2xl"
+                  />
                   <figcaption>
                     <Caption item={item} light />
                   </figcaption>
@@ -264,8 +313,8 @@ export default function GalleryPage() {
             <Kicker a="Chapter 03" b="The watchman" />
             <Staggered id="ch3-title" first="On the wall," second={<em className="normal-case">at the gate</em>} />
             <p className="text-lg">
-              Some are posted as watchmen, awake while others sleep. They write the vision down, climb to their duty post,
-              and carry godly influence into government, the courts and the market place.
+              Some are posted as watchmen, awake while others sleep. They write the vision down, climb to their duty
+              post, and carry godly influence into government, the courts and the market place.
             </p>
             <blockquote className="border-l-2 border-brand pl-4 text-ink-900">
               “Watch and pray, that ye enter not into temptation.”
@@ -275,7 +324,11 @@ export default function GalleryPage() {
           <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 sm:gap-6 xl:grid-cols-3">
             {CH3.map((item, i) => (
               <figure key={item.src} className={clsx(i % 3 === 1 && "xl:mt-12", i % 3 === 2 && "xl:mt-24")}>
-                <Tile item={item} sizes="(min-width: 1280px) 260px, (min-width: 640px) 45vw, 100vw" className="rounded-[var(--radius-card)]" />
+                <Tile
+                  item={item}
+                  sizes="(min-width: 1280px) 260px, (min-width: 640px) 45vw, 100vw"
+                  className="rounded-[var(--radius-card)]"
+                />
                 <figcaption>
                   <Caption item={item} />
                 </figcaption>
@@ -289,13 +342,18 @@ export default function GalleryPage() {
       <section id="their-substance" className="wrap mt-32 scroll-mt-6" aria-labelledby="ch4-title">
         <div className="text-center">
           <Kicker a="Chapter 04" b="Ministering of their substance" center />
-          <h2 id="ch4-title" className="mx-auto mt-5 max-w-3xl text-[2.1rem] leading-[1.05] uppercase sm:text-5xl lg:text-[3.4rem]">
+          <h2
+            id="ch4-title"
+            className="mx-auto mt-5 max-w-3xl text-[2.1rem] leading-[1.05] uppercase sm:text-5xl lg:text-[3.4rem]"
+          >
             <span className="block sm:pr-[22%]">Out of their</span>
-            <span className="block sm:pl-[24%]"><em className="normal-case">own means</em></span>
+            <span className="block sm:pl-[24%]">
+              <em className="normal-case">own means</em>
+            </span>
           </h2>
           <p className="mx-auto mt-6 max-w-xl text-lg">
-            And some, like Joanna and Susanna, carry the labourers: school fees, food, shelter, a van for the road. Needs
-            met before they become a crisis.
+            And some, like Joanna and Susanna, carry the labourers: school fees, food, shelter, a van for the road.
+            Needs met before they become a crisis.
           </p>
         </div>
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -311,8 +369,17 @@ export default function GalleryPage() {
                 i === 2 && "sm:col-span-2 lg:col-span-1",
               )}
             >
-              <Tile item={item} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="!absolute inset-0 -z-10" imageClassName="object-top" />
-              <div aria-hidden className="pointer-events-none absolute inset-0 -z-0 bg-gradient-to-t from-night/90 via-night/40 to-transparent" />
+              <Tile
+                item={item}
+                fill
+                sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                className="!absolute inset-0 -z-10"
+                imageClassName="object-top"
+              />
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-0 -z-0 bg-gradient-to-t from-night/90 via-night/40 to-transparent"
+              />
               <div className="pointer-events-none absolute inset-x-0 bottom-0 p-6 text-center text-white">
                 <p className="text-xs text-white/70">{item.caption}</p>
                 <p className="mt-2 font-display text-3xl leading-tight">
@@ -333,13 +400,21 @@ export default function GalleryPage() {
       {/* Chapter 5: the end of the journey */}
       <section id="crowns" className="wrap mt-32 scroll-mt-6" aria-labelledby="ch5-title">
         <div className="grid gap-10 rounded-[var(--radius-panel)] bg-aqua-50 p-6 sm:p-12 lg:grid-cols-[1fr_1.1fr] lg:items-center">
-          <Tile item={CH5} sizes="(min-width: 1024px) 520px, 100vw" className="rounded-[var(--radius-card)] shadow-[var(--shadow-card)]" />
+          <Tile
+            item={CH5}
+            sizes="(min-width: 1024px) 520px, 100vw"
+            className="rounded-[var(--radius-card)] shadow-[var(--shadow-card)]"
+          />
           <div className="space-y-6">
             <Kicker a="Chapter 05" b="Crowns at His feet" />
-            <Staggered id="ch5-title" first="Every labour," second={<em className="normal-case">laid at His feet</em>} />
+            <Staggered
+              id="ch5-title"
+              first="Every labour,"
+              second={<em className="normal-case">laid at His feet</em>}
+            />
             <p className="text-lg">
-              The journey ends where it began: with Him. Every prayer, every gift, every mile travelled is cast before the
-              throne by those who know the earth is the Lord’s, and the fulness thereof.
+              The journey ends where it began: with Him. Every prayer, every gift, every mile travelled is cast before
+              the throne by those who know the earth is the Lord’s, and the fulness thereof.
             </p>
             <blockquote className="border-l-2 border-brand pl-4 text-ink-900">
               “…and cast their crowns before the throne, saying, Thou art worthy, O Lord.”
@@ -390,7 +465,10 @@ export default function GalleryPage() {
                 item={item}
                 fill
                 sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                className={clsx("rounded-[var(--radius-card)]", i === 0 ? "h-80 sm:row-span-2 sm:h-full sm:min-h-[22rem]" : "h-64")}
+                className={clsx(
+                  "rounded-[var(--radius-card)]",
+                  i === 0 ? "h-80 sm:row-span-2 sm:h-full sm:min-h-[22rem]" : "h-64",
+                )}
               />
             ))}
           </div>
@@ -433,7 +511,10 @@ export default function GalleryPage() {
       </section>
 
       <div className="wrap mt-16 flex justify-center">
-        <a href="#main" className="inline-flex items-center gap-2 text-sm font-semibold text-ink-500 hover:text-ink-900">
+        <a
+          href="#main"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-ink-500 hover:text-ink-900"
+        >
           <ArrowDown className="size-4 rotate-180" aria-hidden /> Back to the beginning
         </a>
       </div>

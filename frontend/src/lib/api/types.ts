@@ -13,13 +13,7 @@ export type NeedCategory =
   | "EMERGENCY"
   | "FAMILY_WELFARE"
   | "OTHER";
-export type NeedStatus =
-  | "OPEN"
-  | "PARTIALLY_FUNDED"
-  | "FUNDED"
-  | "DISBURSED"
-  | "FULFILLED"
-  | "EXPIRED";
+export type NeedStatus = "OPEN" | "PARTIALLY_FUNDED" | "FUNDED" | "DISBURSED" | "FULFILLED" | "EXPIRED";
 export type NeedUrgency = "NORMAL" | "URGENT" | "CRITICAL";
 export type PrayerHub = "SYDNEY" | "LAGOS" | "NEW_YORK" | "VANCOUVER";
 

@@ -83,17 +83,25 @@
     padding-inline: 1.25rem;
   }
   @media (min-width: 40rem) {
-    .wrap { padding-inline: 2rem; }
+    .wrap {
+      padding-inline: 2rem;
+    }
   }
   @media (min-width: 64rem) {
-    .wrap { padding-inline: 3rem; }
+    .wrap {
+      padding-inline: 3rem;
+    }
   }
 }
 
 /* Horizontal marquee for the prayer-hub strip */
 @keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

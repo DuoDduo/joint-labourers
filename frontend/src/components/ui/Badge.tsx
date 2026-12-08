@@ -10,7 +10,9 @@ const tones = {
 
 export function Badge({ tone = "brand", children }: { tone?: keyof typeof tones; children: ReactNode }) {
   return (
-    <span className={clsx("inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold", tones[tone])}>
+    <span
+      className={clsx("inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold", tones[tone])}
+    >
       {children}
     </span>
   );

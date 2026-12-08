@@ -17,7 +17,9 @@ export function PrayerClock({ hubs, compact = false }: { hubs: PrayerHubConfig[]
   }, []);
 
   if (!now) {
-    return <div className={clsx("animate-pulse rounded-[var(--radius-card)] bg-brand-50", compact ? "h-20" : "h-56")} />;
+    return (
+      <div className={clsx("animate-pulse rounded-[var(--radius-card)] bg-brand-50", compact ? "h-20" : "h-56")} />
+    );
   }
 
   const current = activeHub(hubs, now);
@@ -50,12 +52,16 @@ export function PrayerClock({ hubs, compact = false }: { hubs: PrayerHubConfig[]
               key={hub.hub}
               className={clsx(
                 "rounded-[var(--radius-card)] border p-5 transition-shadow",
-                on ? "border-aqua bg-brand-900 text-white shadow-[0_0_0_4px_rgb(0_204_255/0.25)]" : "border-line bg-white",
+                on
+                  ? "border-aqua bg-brand-900 text-white shadow-[0_0_0_4px_rgb(0_204_255/0.25)]"
+                  : "border-line bg-white",
               )}
             >
               <div className="flex items-center justify-between">
                 <p className={clsx("font-display text-2xl", on ? "text-white" : "text-ink-900")}>{hub.displayName}</p>
-                {on && <span className="rounded-full bg-aqua px-2 py-0.5 text-xs font-bold text-brand-900">On watch</span>}
+                {on && (
+                  <span className="rounded-full bg-aqua px-2 py-0.5 text-xs font-bold text-brand-900">On watch</span>
+                )}
               </div>
               <p className={clsx("tabular mt-2 text-4xl font-semibold", on ? "text-white" : "text-ink-900")}>
                 {formatClock(hub.timezone, now)}

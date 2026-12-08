@@ -91,7 +91,12 @@ export function PrayerGrid({ hubs, coverage }: { hubs: PrayerHubConfig[]; covera
       </div>
       <div className="grid grid-cols-4 gap-2 sm:grid-cols-6 md:hidden">
         {grid[day]!.map((n, h) => (
-          <Cell key={h} n={n} label={`${WEEKDAYS[day]} ${pad(h)}:00`} onClick={() => setClaim({ weekday: day, hour: h })}>
+          <Cell
+            key={h}
+            n={n}
+            label={`${WEEKDAYS[day]} ${pad(h)}:00`}
+            onClick={() => setClaim({ weekday: day, hour: h })}
+          >
             {pad(h)}:00
           </Cell>
         ))}
@@ -140,7 +145,10 @@ export function PrayerGrid({ hubs, coverage }: { hubs: PrayerHubConfig[]; covera
           hubs={hubs}
           onClose={() => setClaim(null)}
           onDone={() => {
-            setExtra((e) => ({ ...e, [`${claim.weekday}-${claim.hour}`]: (e[`${claim.weekday}-${claim.hour}`] ?? 0) + 1 }));
+            setExtra((e) => ({
+              ...e,
+              [`${claim.weekday}-${claim.hour}`]: (e[`${claim.weekday}-${claim.hour}`] ?? 0) + 1,
+            }));
           }}
         />
       )}
@@ -152,7 +160,17 @@ function pad(n: number) {
   return String(n).padStart(2, "0");
 }
 
-function Cell({ n, label, onClick, children }: { n: number; label: string; onClick: () => void; children?: React.ReactNode }) {
+function Cell({
+  n,
+  label,
+  onClick,
+  children,
+}: {
+  n: number;
+  label: string;
+  onClick: () => void;
+  children?: React.ReactNode;
+}) {
   return (
     <button
       type="button"
@@ -174,9 +192,15 @@ function Cell({ n, label, onClick, children }: { n: number; label: string; onCli
 function Legend() {
   return (
     <div className="mt-3 flex flex-wrap gap-4 text-xs">
-      <span className="flex items-center gap-1.5"><span className="size-4 rounded border-2 border-dashed border-give" /> Gap</span>
-      <span className="flex items-center gap-1.5"><span className="size-4 rounded bg-aqua-200" /> 1–2 praying</span>
-      <span className="flex items-center gap-1.5"><span className="size-4 rounded bg-brand" /> 3 or more</span>
+      <span className="flex items-center gap-1.5">
+        <span className="size-4 rounded border-2 border-dashed border-give" /> Gap
+      </span>
+      <span className="flex items-center gap-1.5">
+        <span className="size-4 rounded bg-aqua-200" /> 1–2 praying
+      </span>
+      <span className="flex items-center gap-1.5">
+        <span className="size-4 rounded bg-brand" /> 3 or more
+      </span>
     </div>
   );
 }
@@ -265,12 +289,19 @@ function ClaimForm({
       >
         {state === "done" ? (
           <div className="space-y-3 text-center">
-            <p id="claim-title" className="font-display text-3xl text-ink-900">Thank you!</p>
-            <p>
-              You hold <strong>every {WEEKDAYS[claim.weekday]} at {pad(claim.hour)}:00</strong> ({tz}). A reminder email
-              arrives 30 minutes before each week (switched on in a later sprint).
+            <p id="claim-title" className="font-display text-3xl text-ink-900">
+              Thank you!
             </p>
-            <Button type="button" onClick={onClose} className="w-full">Done</Button>
+            <p>
+              You hold{" "}
+              <strong>
+                every {WEEKDAYS[claim.weekday]} at {pad(claim.hour)}:00
+              </strong>{" "}
+              ({tz}). A reminder email arrives 30 minutes before each week (switched on in a later sprint).
+            </p>
+            <Button type="button" onClick={onClose} className="w-full">
+              Done
+            </Button>
           </div>
         ) : (
           <>
@@ -283,19 +314,31 @@ function ClaimForm({
             <Field name="phone" label="WhatsApp number (optional)" type="tel" />
             <label className="block text-sm">
               <span className="font-semibold text-ink-900">Which hub do you pray with?</span>
-              <select name="hub" defaultValue={defaultHub} className="mt-1 block min-h-11 w-full rounded-lg border border-line px-3">
+              <select
+                name="hub"
+                defaultValue={defaultHub}
+                className="mt-1 block min-h-11 w-full rounded-lg border border-line px-3"
+              >
                 {hubs.map((h) => (
-                  <option key={h.hub} value={h.hub}>{h.displayName}</option>
+                  <option key={h.hub} value={h.hub}>
+                    {h.displayName}
+                  </option>
                 ))}
               </select>
             </label>
             <label className="flex gap-2 text-sm">
               <input type="checkbox" name="consent" required className="mt-1 size-4" />
-              <span>I'm happy for JLICI to remind me about my prayer hour.</span>
+              <span>I’m happy for JLICI to remind me about my prayer hour.</span>
             </label>
-            {error && <p role="alert" className="text-sm font-semibold text-give-700">{error}</p>}
+            {error && (
+              <p role="alert" className="text-sm font-semibold text-give-700">
+                {error}
+              </p>
+            )}
             <div className="flex gap-2">
-              <Button type="button" variant="ghost" onClick={onClose} className="flex-1">Cancel</Button>
+              <Button type="button" variant="ghost" onClick={onClose} className="flex-1">
+                Cancel
+              </Button>
               <Button type="submit" className="flex-1" disabled={state === "saving"}>
                 {state === "saving" ? "Saving…" : "Claim this hour"}
               </Button>
@@ -307,11 +350,26 @@ function ClaimForm({
   );
 }
 
-function Field({ name, label, type = "text", required }: { name: string; label: string; type?: string; required?: boolean }) {
+function Field({
+  name,
+  label,
+  type = "text",
+  required,
+}: {
+  name: string;
+  label: string;
+  type?: string;
+  required?: boolean;
+}) {
   return (
     <label className="block text-sm">
       <span className="font-semibold text-ink-900">{label}</span>
-      <input name={name} type={type} required={required} className="mt-1 block min-h-11 w-full rounded-lg border border-line px-3 text-ink-900" />
+      <input
+        name={name}
+        type={type}
+        required={required}
+        className="mt-1 block min-h-11 w-full rounded-lg border border-line px-3 text-ink-900"
+      />
     </label>
   );
 }
