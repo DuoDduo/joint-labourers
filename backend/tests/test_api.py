@@ -107,7 +107,7 @@ async def test_need_lifecycle_and_permissions(client: AsyncClient) -> None:
             "summary": "Fuel for three months so the clinic can run at night.",
             "story": "The clinic serves four villages and loses power every evening.",
             "category": "MEDICAL",
-            "regionSlug": "west-africa",
+            "regionSlug": "western-sahel",
             "targetMinor": 9_000_000,
         },
     )

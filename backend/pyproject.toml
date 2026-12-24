@@ -21,6 +21,7 @@ dependencies = [
   "arq>=0.26",
   "python-multipart>=0.0.17",
   "tzdata>=2024.2",
+  "pillow>=11",
 ]
 
 [dependency-groups]

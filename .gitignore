@@ -21,6 +21,7 @@ __pycache__/
 .mypy_cache/
 *.db
 *.db-journal
+/backend/media/
 # Next.js
 next-env.d.ts
 *.tsbuildinfo

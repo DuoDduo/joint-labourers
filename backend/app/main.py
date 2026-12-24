@@ -4,6 +4,7 @@ from collections.abc import Awaitable, Callable
 
 from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 from app.api.router import api_router
 from app.core.config import get_settings
@@ -44,6 +45,9 @@ def create_app() -> FastAPI:
 
     register_error_handlers(app)
     app.include_router(api_router, prefix=s.api_prefix)
+    if s.app_env in {"development", "test"}:
+        # Local uploads; hosted environments serve media from Cloudinary.
+        app.mount("/media", StaticFiles(directory=s.media_dir, check_dir=False), name="media")
     return app
 
 

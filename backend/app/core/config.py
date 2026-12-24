@@ -30,6 +30,13 @@ class Settings(BaseSettings):
     field_encryption_key: str = _DEV_SECRET
     revalidate_secret: str = _DEV_SECRET
 
+    # Uploads: Cloudinary when set; a local folder in development only.
+    cloudinary_cloud_name: str | None = None
+    cloudinary_api_key: str | None = None
+    cloudinary_api_secret: str | None = None
+    media_dir: str = "./media"
+    media_base_url: str = "http://localhost:4000/media"
+
     seed_admin_email: str | None = None
     seed_admin_password: str | None = None
 

@@ -22,6 +22,7 @@ Everything here is prepared in the repo. What's missing is **accounts in JLICI's
 **Backend (Render).** New → Blueprint → select the repo → it reads `render.yaml` and creates `jlici-api-staging`, `jlici-db-staging` and `jlici-redis-staging` from the `develop` branch. Fill the values marked "sync: false":
 - `REVALIDATE_SECRET`: a long random string (also set on Vercel).
 - `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD`: the first super admin.
+- `CLOUDINARY_CLOUD_NAME` / `CLOUDINARY_API_KEY` / `CLOUDINARY_API_SECRET`: where staff photo and PDF uploads are kept. Without them uploads are refused; everything else works.
 
 Migrations run on every container start (`alembic upgrade head`). Then, once, in the Render shell:
 

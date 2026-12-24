@@ -43,11 +43,10 @@ from app.models.prayer import (
 from app.services.prayer_time import DEFAULT_HUBS, local_to_utc_slot
 
 REGIONS = [
-    ("West Africa", "west-africa"),
-    ("Sahel & Northern Frontier", "sahel"),
-    ("East Africa", "east-africa"),
-    ("Liberia & Coast", "liberia-coast"),
-    ("Unreached Territories", "unreached"),
+    ("Western Sahel", "western-sahel"),
+    ("Central Sahel", "central-sahel"),
+    ("Lake Chad Basin", "lake-chad"),
+    ("Eastern Sahel", "eastern-sahel"),
 ]
 
 # (tier, currency, major amount per month, description)
@@ -78,9 +77,12 @@ SETTINGS = {
 
 CONTENT = {
     "home.hero": {
-        "title": "Equipping the saints together for souls",
-        "scripture": "…and many others, which ministered unto him of their substance. Luke 8:3",
-        "image": "/images/illustrations/luke-8-3.jpg",
+        "title": "Equipping the saints together",
+        "accent": "for souls",
+        "intro": (
+            "Together we will advance the gospel of Jesus Christ across the African Sahel as "
+            "co-labourers with Him; fellow soldiers, companions and messengers of His servants."
+        ),
     },
     "give.money_breakdown": {
         "items": [
@@ -90,6 +92,7 @@ CONTENT = {
         ],
         "note": "Placeholder figures. JLICI to confirm.",
     },
+    "welfare.progress": {"familiesCovered": 0, "familiesTarget": 200, "ngnPerUsd": 1400},
 }
 
 
@@ -158,36 +161,36 @@ SAMPLE_MISSIONARIES = [
     (
         "brother-e",
         "Brother E.",
-        "sahel",
+        "lake-chad",
         True,
-        "North-West Nigeria",
+        "Lake Chad Basin",
         "Village evangelism and church planting among unreached communities.",
         250_000,
     ),
     (
         "pastor-and-mrs-a",
         "Pastor & Mrs A.",
-        "west-africa",
+        "western-sahel",
         False,
-        "Kwara State, Nigeria",
+        "Senegal",
         "Pioneering a rural church and a literacy class for children.",
         180_000,
     ),
     (
         "sister-g",
         "Sister G.",
-        "liberia-coast",
-        False,
-        "Bong County, Liberia",
+        "eastern-sahel",
+        True,
+        "Eastern Sahel",
         "Community health outreach and women's discipleship.",
         150_000,
     ),
     (
         "the-m-family",
         "The M. Family",
-        "east-africa",
-        False,
-        "Turkana, Kenya",
+        "central-sahel",
+        True,
+        "Central Sahel",
         "Water projects and discipleship among pastoralist families.",
         300_000,
     ),
@@ -202,7 +205,7 @@ SAMPLE_NEEDS = [
         "Brother E.'s motorcycle carries him to six villages a week. The engine needs a rebuild.",
         NeedCategory.TRANSPORT,
         NeedUrgency.URGENT,
-        "sahel",
+        "lake-chad",
         "brother-e",
         380_000,
         236_000,
@@ -217,7 +220,7 @@ SAMPLE_NEEDS = [
         "Three children of a rural pastor need second-term fees to stay in school.",
         NeedCategory.EDUCATION,
         NeedUrgency.NORMAL,
-        "west-africa",
+        "western-sahel",
         "pastor-and-mrs-a",
         450_000,
         360_000,
@@ -232,7 +235,7 @@ SAMPLE_NEEDS = [
         "Sister G. needs treatment, tests and two weeks of recovery support.",
         NeedCategory.MEDICAL,
         NeedUrgency.CRITICAL,
-        "liberia-coast",
+        "eastern-sahel",
         "sister-g",
         180_000,
         27_000,
@@ -244,10 +247,10 @@ SAMPLE_NEEDS = [
     (
         "JLN-0004",
         "Three months' rent for a mission family",
-        "The M. family's landlord requires three months in advance for their base in Turkana.",
+        "The M. family's landlord requires three months up front for their field base.",
         NeedCategory.HOUSING,
         NeedUrgency.NORMAL,
-        "east-africa",
+        "central-sahel",
         "the-m-family",
         600_000,
         120_000,
@@ -262,7 +265,7 @@ SAMPLE_NEEDS = [
         "Monthly food and basic upkeep while a new church takes root.",
         NeedCategory.FOOD_UPKEEP,
         NeedUrgency.NORMAL,
-        "sahel",
+        "lake-chad",
         "brother-e",
         150_000,
         0,
@@ -277,7 +280,7 @@ SAMPLE_NEEDS = [
         "Forty Bibles and workbooks for new believers' classes.",
         NeedCategory.MINISTRY_EQUIPMENT,
         NeedUrgency.NORMAL,
-        "unreached",
+        "eastern-sahel",
         None,
         250_000,
         250_000,
@@ -408,8 +411,8 @@ async def _seed_watches(session: AsyncSession) -> None:
         slug="quarterly-24-hour-watch-q1-2027",
         title="Quarterly 24-Hour Prayer Watch",
         description=(
-            "Sample watch. Eight 3-hour shifts carry prayer for the nations and our labourers "
-            "around the world in one day: Sydney to Lagos to New York to Vancouver."
+            "Sample watch. Eight 3-hour shifts carry prayer for the Sahel and our labourers "
+            "there through one full day: Sydney to Lagos to New York to Vancouver."
         ),
         banner_image="/images/illustrations/matthew-26-41-watch.jpg",
         starts_at=cycle_start,

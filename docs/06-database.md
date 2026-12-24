@@ -119,7 +119,7 @@ REVOKE UPDATE, DELETE ON donation_allocations FROM app_user;
 | Table | Seed |
 |-------|------|
 | `prayer_hub_configs` | SYDNEY `Australia/Sydney` 0–360 · LAGOS `Africa/Lagos` 360–720 · NEW_YORK `America/New_York` 720–1080 · VANCOUVER `America/Vancouver` 1080–1440 (minutes UTC) |
-| `regions` | West Africa · Sahel / Northern Frontier · East Africa · Liberia & Coast · Unreached Territories |
+| `regions` | Western Sahel · Central Sahel · Lake Chad Basin · Eastern Sahel |
 | `partner_tier_prices` | BRONZE NGN 1,500,000 kobo / USD 2,000 cents · SILVER NGN 5,000,000 / USD 6,500 · GOLD NGN 15,000,000 / USD 20,000 (+ GBP/EUR/CAD/AUD when confirmed) |
 | `settings` | `needs.pledge_ttl_days=7`, `needs.checkout_ttl_minutes=30`, `needs.min_gift={NGN:100000,USD:500}`, `prayer.reminder_minutes=30`, `needs.code_prefix="JLN"` |
 | `users` | One SUPER_ADMIN (from env `SEED_ADMIN_EMAIL`) |

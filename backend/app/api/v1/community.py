@@ -12,7 +12,7 @@ from app.api.v1.needs import _LIVE, _card_fields, _with_refs
 from app.core.errors import ProblemError, not_found
 from app.models.community import ContactMessage
 from app.models.enums import ContactCategory, Role
-from app.models.field import Missionary, Region
+from app.models.field import Media, Missionary, Region
 from app.models.identity import AuditLog, User
 from app.models.needs import Need
 from app.schemas.common import Page, PageMeta
@@ -201,11 +201,24 @@ async def _region_id(session: SessionDep, slug: str) -> str:
     return rid
 
 
+async def _photo_id(session: SessionDep, body: MissionaryUpsertIn) -> str | None:
+    if body.photo_media_id is None:
+        return None
+    if body.is_sensitive:
+        raise ProblemError(
+            422, "protected-profile", "Protected profiles cannot have a photo. Remove it first"
+        )
+    media = await session.get(Media, body.photo_media_id)
+    if media is None or media.kind != "image":
+        raise ProblemError(422, "unknown-photo", "Photo not found")
+    return media.id
+
+
 async def _reload(session: SessionDep, missionary_id: str) -> Missionary:
     m = await session.scalar(
         select(Missionary)
         .where(Missionary.id == missionary_id)
-        .options(selectinload(Missionary.region))
+        .options(selectinload(Missionary.region), selectinload(Missionary.photo))
         .execution_options(populate_existing=True)
     )
     assert m is not None
@@ -219,7 +232,7 @@ async def admin_missionaries(
     return list(
         await session.scalars(
             select(Missionary)
-            .options(selectinload(Missionary.region))
+            .options(selectinload(Missionary.region), selectinload(Missionary.photo))
             .order_by(Missionary.is_active.desc(), Missionary.public_name)
         )
     )
@@ -240,6 +253,7 @@ async def create_missionary(
         public_name=body.public_name,
         region_id=await _region_id(session, body.region_slug),
         is_sensitive=body.is_sensitive,
+        photo_media_id=await _photo_id(session, body),
         public_location=body.public_location,
         ministry_focus=body.ministry_focus,
         bio=body.bio,
@@ -269,6 +283,7 @@ async def update_missionary(
     m.public_name = body.public_name
     m.region_id = await _region_id(session, body.region_slug)
     m.is_sensitive = body.is_sensitive
+    m.photo_media_id = await _photo_id(session, body)
     m.public_location = body.public_location
     m.ministry_focus = body.ministry_focus
     m.bio = body.bio

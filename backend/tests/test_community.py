@@ -72,9 +72,9 @@ async def test_missionary_admin_create_update(client: AsyncClient) -> None:
     await login(client, "field-lead@example.org")
     body = {
         "publicName": "Sister T.",
-        "regionSlug": "west-africa",
+        "regionSlug": "western-sahel",
         "isSensitive": True,
-        "publicLocation": "West Africa",
+        "publicLocation": "Western Sahel",
         "bio": "Serves among unreached villages, teaching literacy and the Scriptures.",
         "monthlyTargetMinor": 12000000,
     }

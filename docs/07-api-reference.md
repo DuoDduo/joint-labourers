@@ -43,7 +43,7 @@
 | GET | `/missionaries?region=` | ✅ cards: public name (alias if sensitive), region, location, focus, summary, photo (always null if sensitive), monthly target, open need count | public |
 | GET | `/missionaries/:slug` | ✅ card + full bio, joined date, open needs. Inactive → 404 | public |
 | GET | `/admin/missionaries` | ✅ all, including hidden, with bio | admin, field |
-| POST/PATCH | `/admin/missionaries[/:id]` | ✅ `{publicName, regionSlug, isSensitive, publicLocation?, ministryFocus?, bio, monthlyTargetMinor, monthlyTargetCurrency, isActive}`; slug from the name; audit-logged. Encrypted fields and photos come with media upload | admin, field |
+| POST/PATCH | `/admin/missionaries[/:id]` | ✅ `{publicName, regionSlug, isSensitive, publicLocation?, ministryFocus?, bio, monthlyTargetMinor, monthlyTargetCurrency, photoMediaId?, isActive}`; protected (`isSensitive`) by default, and a protected profile cannot have a photo; audit-logged | admin, field |
 
 ## 4. Needs (contributory)
 
@@ -66,7 +66,7 @@
   "code": "JLN-0042",
   "title": "Motorcycle repair for village outreach",
   "category": "TRANSPORT",
-  "region": { "name": "Sahel", "slug": "sahel" },
+  "region": { "name": "Central Sahel", "slug": "central-sahel" },
   "missionary": { "publicName": "Brother E.", "slug": "brother-e", "isSensitive": true, "photo": null },
   "targetMinor": "38000000", "raisedMinor": "23600000", "currency": "NGN",
   "contributorCount": 14, "deadlineAt": "2027-01-31T22:59:59Z",
@@ -148,7 +148,12 @@
 | PATCH | `/admin/contact/:id` | ✅ `{isResolved}`, audit-logged | admin, field, finance |
 | POST | `/admin/media/sign` | signed Cloudinary upload params (metadata stripped) | staff |
 | POST | `/admin/media` | register uploaded asset | staff |
-| PUT | `/admin/content/:key` | update content block → triggers revalidate | content, admin |
+| GET | `/admin/content` | ✅ editable blocks: `home.hero`, `give.money_breakdown`, `welfare.progress` | content, admin |
+| PUT | `/admin/content/:key` | ✅ `{data}`, checked per block (percentages must total 100); audit-logged. Pages refresh within 5 minutes | content, admin |
+| GET/POST | `/admin/media` | ✅ list (`?kind=image\|pdf`) / multipart `file` + `altText`, 15 MB. Photos are re-encoded on our server, which removes GPS and all other metadata | content, field, admin |
+| GET | `/albums`, `/reports` | ✅ published only | public |
+| GET/POST/PATCH | `/admin/albums[/:id]` | ✅ `{title, category, description?, items: [{mediaId, caption?}], isPublished}` | content, admin |
+| GET/POST/PATCH | `/admin/reports[/:id]` | ✅ `{title, period: "2026-Q4", mediaId (POST), isPublished}` | content, admin |
 | GET/PUT | `/admin/settings[/:key]` | | super_admin |
 | GET/POST/PATCH | `/admin/users[/:id]` | roles | super_admin |
 | GET | `/admin/audit?entity=&entityId=` | | super_admin |

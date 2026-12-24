@@ -61,6 +61,12 @@ class MissionaryDetailOut(MissionaryCardOut):
     needs: list[NeedCardOut]
 
 
+class MissionaryPhotoOut(Schema):
+    id: str
+    url: str
+    alt_text: str | None
+
+
 class MissionaryAdminOut(Schema):
     id: str
     slug: str
@@ -70,6 +76,7 @@ class MissionaryAdminOut(Schema):
     region: RegionOut
     ministry_focus: str | None
     bio: str
+    photo: MissionaryPhotoOut | None
     is_active: bool
     monthly_target_minor: Minor
     monthly_target_currency: Currency
@@ -79,7 +86,9 @@ class MissionaryAdminOut(Schema):
 class MissionaryUpsertIn(Schema):
     public_name: str = Field(min_length=2, max_length=120)
     region_slug: str
-    is_sensitive: bool = False
+    # Protected unless staff say otherwise: JLICI's field is the Sahel.
+    is_sensitive: bool = True
+    photo_media_id: str | None = None
     public_location: str | None = Field(default=None, max_length=120)
     ministry_focus: str | None = Field(default=None, max_length=200)
     bio: str = Field(min_length=20, max_length=8000)
