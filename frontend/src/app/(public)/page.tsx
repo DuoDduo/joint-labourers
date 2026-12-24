@@ -20,27 +20,27 @@ import { ButtonLink } from "@/components/ui/Button";
 import { illustration } from "@/config/illustrations";
 import { photos } from "@/config/photos";
 import { apiGet } from "@/lib/api/client";
-import type { ImpactStats, NeedCard as Need, Page, PrayerHubConfig } from "@/lib/api/types";
+import type { HomeHero, ImpactStats, NeedCard as Need, Page, PrayerHubConfig } from "@/lib/api/types";
 import { DEFAULT_HUBS } from "@/lib/time/hubs";
 
 export const revalidate = 60;
 
 // Content from the original jointlabourers.org landing page.
 const OUTREACH = [
-  { icon: Globe2, title: "People Groups", text: "Unreached territories" },
+  { icon: Globe2, title: "People Groups", text: "Unreached communities of the African Sahel" },
   { icon: UserRound, title: "Independent Missionaries", text: "Missionaries without parent church support" },
 ];
 
 const HOUR_OF_PRAYER = [
   {
-    title: "Intercessory prayers for the nations",
+    title: "Intercessory prayers for the Sahel",
     text: "Carried by partners in Sydney, Lagos, New York and Vancouver.",
   },
   {
     title: "Uncoordinated 24×7 prayer on the hour",
     text: "Claim any hour of the week and pray in your own time zone.",
   },
-  { title: "Quarterly 24-hour cycle", text: "Eight 3-hour shifts, passed around the world in one day." },
+  { title: "Quarterly 24-hour cycle", text: "Eight 3-hour shifts that cover one full day in prayer." },
 ];
 
 const DID_YOU_KNOW = [
@@ -49,8 +49,19 @@ const DID_YOU_KNOW = [
   "Missionaries have human faces with family commitments like you and me: child care, school fees, shelter, food, etc.",
 ];
 
+// Staff edit this in the dashboard (content block "home.hero").
+const HERO: HomeHero = {
+  title: "Equipping the saints together",
+  accent: "for souls",
+  intro:
+    "Together we will advance the gospel of Jesus Christ across the African Sahel as co-labourers with Him; fellow soldiers, companions and messengers of His servants.",
+};
+
 export default async function HomePage() {
-  const [stats, needs, hubs] = await Promise.all([
+  const [hero, stats, needs, hubs] = await Promise.all([
+    apiGet<{ data: Partial<HomeHero> }>("/content/home.hero")
+      .then((b) => (b.data.title && b.data.intro ? { ...HERO, accent: "", ...b.data } : HERO))
+      .catch(() => HERO),
     apiGet<ImpactStats>("/stats/impact").catch(() => null),
     apiGet<Page<Need>>("/needs?sort=progress&pageSize=3", { tags: ["needs:list"] }).catch(() => null),
     apiGet<PrayerHubConfig[]>("/prayer/hubs", { revalidate: 3600 }).catch(() => DEFAULT_HUBS),
@@ -70,7 +81,7 @@ export default async function HomePage() {
             </div>
 
             <div className="flex flex-wrap gap-2">
-              {["Non-denominational", "Prayer first", "Missionary care"].map((t) => (
+              {["The African Sahel", "Prayer first", "Missionary care"].map((t) => (
                 <span key={t} className="rounded-full border border-white/30 px-3 py-1 text-xs text-white/90">
                   {t}
                 </span>
@@ -78,12 +89,9 @@ export default async function HomePage() {
             </div>
 
             <h1 className="max-w-3xl text-[2.6rem] leading-[1.04] text-white sm:text-6xl lg:text-[4.5rem]">
-              Equipping the saints together <em>for souls</em>
+              {hero.title} {hero.accent && <em>{hero.accent}</em>}
             </h1>
-            <p className="max-w-xl text-base text-white/80 sm:text-lg">
-              Together we will advance the gospel of Jesus Christ on the earth as co-labourers with Him; fellow
-              soldiers, companions and messengers of His servants in the nations.
-            </p>
+            <p className="max-w-xl text-base text-white/80 sm:text-lg">{hero.intro}</p>
             <div className="flex flex-wrap items-center gap-5">
               <ButtonLink href="/#who-we-are" variant="accent" size="lg" arrow>
                 Who we are
@@ -102,7 +110,7 @@ export default async function HomePage() {
               <li className="flex items-center gap-1.5 lg:justify-end">
                 <ShieldCheck className="size-4 text-aqua" aria-hidden /> No giving without a commitment to pray
               </li>
-              <li>Reaching unreached territories</li>
+              <li>Reaching the unreached across the Sahel</li>
               <li>Caring for missionaries without parent church support</li>
             </ul>
             <Link

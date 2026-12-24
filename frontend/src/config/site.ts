@@ -6,7 +6,7 @@ export const site = {
   phone: "+234 806 141 2818",
   email: "info@jointlabourers.org",
   description:
-    "Joint Labourers In Christ Int'l cares for frontline missionaries through prayer, partnership and meeting real needs in the field.",
+    "Joint Labourers In Christ Int'l cares for frontline missionaries across the African Sahel through prayer, partnership and meeting real needs in the field.",
 };
 
 export const mainNav = [
@@ -15,6 +15,7 @@ export const mainNav = [
   { href: "/gallery", label: "Gallery" },
   { href: "/about", label: "About" },
   { href: "/missionaries", label: "Missionaries" },
+  { href: "/sahel-welfare", label: "Sahel Welfare" },
   { href: "/transit-housing", label: "Transit Housing", soon: true },
   { href: "/contact", label: "Contact" },
 ] as const;

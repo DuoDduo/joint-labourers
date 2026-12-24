@@ -11,7 +11,13 @@ import type { ContactAck, ContactCategory } from "@/lib/api/types";
 const input =
   "mt-1.5 block min-h-12 w-full rounded-xl border border-line bg-surface px-4 font-normal text-ink-900 focus:border-brand focus:bg-white";
 
-export function ContactForm({ initialTopic = "GENERAL" }: { initialTopic?: ContactCategory }) {
+export function ContactForm({
+  initialTopic = "GENERAL",
+  initialMessage,
+}: {
+  initialTopic?: ContactCategory;
+  initialMessage?: string;
+}) {
   const [topic, setTopic] = useState<ContactCategory>(initialTopic);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -99,7 +105,15 @@ export function ContactForm({ initialTopic = "GENERAL" }: { initialTopic?: Conta
 
       <label className="block text-sm font-semibold text-ink-900">
         Message <span className="text-give-700">*</span>
-        <textarea name="message" required minLength={10} maxLength={5000} rows={6} className={`${input} py-3`} />
+        <textarea
+          name="message"
+          defaultValue={initialMessage}
+          required
+          minLength={10}
+          maxLength={5000}
+          rows={6}
+          className={`${input} py-3`}
+        />
       </label>
 
       {/* Honeypot: hidden from people and screen readers; bots fill it in. */}

@@ -11,10 +11,10 @@ import { apiGet } from "@/lib/api/client";
 export const metadata: Metadata = {
   title: "About us",
   description:
-    "Joint Labourers In Christ Int'l is a non-denominational Christian organization equipping the saints and supporting the everyday needs of co-labourers in the field.",
+    "Joint Labourers In Christ Int'l is a non-denominational Christian organization equipping the saints and supporting the everyday needs of co-labourers across the African Sahel.",
 };
 
-export const revalidate = 3600;
+export const revalidate = 300;
 
 // Content from the original jointlabourers.org/about page.
 const MANDATE = [
@@ -54,7 +54,7 @@ const JOURNEY = [
 type Breakdown = { data: { items: { label: string; percent: number }[]; note?: string } };
 
 export default async function AboutPage() {
-  const breakdown = await apiGet<Breakdown>("/content/give.money_breakdown", { revalidate: 3600 }).catch(() => null);
+  const breakdown = await apiGet<Breakdown>("/content/give.money_breakdown", { revalidate: 300 }).catch(() => null);
 
   return (
     <>
@@ -63,14 +63,14 @@ export default async function AboutPage() {
           eyebrow="About us"
           title={
             <>
-              Heralding the light of His glory <em>in the nations</em>
+              Heralding the light of His glory <em>across the Sahel</em>
             </>
           }
         >
           <p>
             Joint Labourers In Christ Int’l (JLICI) is a non-denominational Christian organization committed to
             equipping the saints (co-labourers) in God’s service and supporting their necessities: the everyday needs of
-            co-labourers in the field.
+            co-labourers in the field. Our focus today is the African Sahel.
           </p>
         </PageIntro>
       </TopPanel>

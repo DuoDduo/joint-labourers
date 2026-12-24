@@ -34,7 +34,7 @@ export function Header() {
             "soon" in item && item.soon ? (
               <span
                 key={item.href}
-                className="hidden cursor-default rounded-full px-3 py-1.5 text-sm whitespace-nowrap text-ink-500 xl:inline"
+                className="hidden cursor-default rounded-full px-3 py-1.5 text-sm whitespace-nowrap text-ink-500 2xl:inline"
                 title="Coming in the next preview"
               >
                 {item.label}
@@ -45,7 +45,7 @@ export function Header() {
                 href={item.href}
                 aria-current={isActive(item.href) ? "page" : undefined}
                 className={clsx(
-                  "rounded-full px-3.5 py-1.5 text-sm font-medium whitespace-nowrap transition-colors",
+                  "rounded-full px-2.5 py-1.5 text-sm font-medium whitespace-nowrap transition-colors",
                   isActive(item.href) ? "bg-aqua-100 text-night" : "text-ink-900 hover:bg-surface",
                 )}
               >

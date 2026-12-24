@@ -22,7 +22,7 @@ export default async function GivePage({
   const sp = await readSearch(searchParams);
   const needCode = sp.need && /^JLN-\d{4,}$/i.test(sp.need) ? sp.need.toUpperCase() : undefined;
   const amount = sp.amount && /^\d{1,15}$/.test(sp.amount) ? sp.amount : undefined;
-  const breakdown = await apiGet<Breakdown>("/content/give.money_breakdown", { revalidate: 3600 }).catch(() => null);
+  const breakdown = await apiGet<Breakdown>("/content/give.money_breakdown", { revalidate: 300 }).catch(() => null);
 
   return (
     <>

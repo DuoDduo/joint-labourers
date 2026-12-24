@@ -26,9 +26,7 @@ export default async function WatchesPage() {
             </>
           }
         >
-          <p>
-            Choose a watch, then pick your shift. Together we keep prayer going around the clock and around the world.
-          </p>
+          <p>Choose a watch, then pick your shift. Together we keep prayer for the Sahel going around the clock.</p>
         </PageIntro>
       </TopPanel>
       <div className="wrap py-14">

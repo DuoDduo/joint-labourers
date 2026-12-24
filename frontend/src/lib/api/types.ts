@@ -156,3 +156,51 @@ export interface MissionaryDetail extends MissionaryCard {
   joinedAt: string | null;
   needs: NeedCard[];
 }
+
+export interface MediaFile {
+  id: string;
+  url: string;
+  kind: "image" | "pdf";
+  width: number | null;
+  height: number | null;
+  altText: string | null;
+  createdAt: string;
+}
+
+export interface AlbumPhoto {
+  mediaId: string;
+  url: string;
+  width: number | null;
+  height: number | null;
+  alt: string;
+  caption: string | null;
+}
+
+export interface Album {
+  id: string;
+  slug: string;
+  title: string;
+  category: string;
+  description: string | null;
+  publishedAt: string | null;
+  photos: AlbumPhoto[];
+}
+
+export interface Report {
+  id: string;
+  title: string;
+  period: string;
+  fileUrl: string;
+  publishedAt: string | null;
+}
+
+export interface HomeHero {
+  title: string;
+  accent: string;
+  intro: string;
+}
+
+export interface MoneyBreakdown {
+  items: { label: string; percent: number }[];
+  note?: string;
+}

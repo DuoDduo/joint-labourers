@@ -11,7 +11,7 @@ import { readSearch } from "@/lib/static";
 
 export const metadata: Metadata = {
   title: "Missionaries",
-  description: "Meet the labourers JLICI stands with in the field, and the needs you can help meet.",
+  description: "Meet the labourers JLICI stands with across the Sahel, and the needs you can help meet.",
 };
 
 export const revalidate = 300;
@@ -30,13 +30,13 @@ export default async function MissionariesPage({ searchParams }: { searchParams:
           eyebrow="Missionaries"
           title={
             <>
-              The labourers <em>in the field</em>
+              The labourers <em>in the Sahel</em>
             </>
           }
         >
           <p>
-            Men and women serving without a salary, often far from home. Some serve where it isn’t safe to be named, so
-            we use an alias and never show their faces.
+            Men and women serving across the African Sahel without a salary. Many serve where it isn’t safe to be named,
+            so we use an alias and never show their faces.
           </p>
         </PageIntro>
       </TopPanel>

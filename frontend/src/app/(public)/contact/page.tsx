@@ -6,6 +6,7 @@ import { ContactForm } from "@/components/forms/ContactForm";
 import { PageIntro, TopPanel } from "@/components/layout/TopPanel";
 import { CONTACT_TOPICS } from "@/config/contact";
 import { site } from "@/config/site";
+import { interestMessage } from "@/config/welfare";
 import type { ContactCategory } from "@/lib/api/types";
 import { readSearch } from "@/lib/static";
 
@@ -14,7 +15,9 @@ export const metadata: Metadata = {
   description: "Write to Joint Labourers In Christ Int'l. Your message goes straight to the right team.",
 };
 
-export default async function ContactPage({ searchParams }: { searchParams: Promise<{ topic?: string }> }) {
+type Search = { topic?: string; tier?: string; families?: string; frequency?: string };
+
+export default async function ContactPage({ searchParams }: { searchParams: Promise<Search> }) {
   const sp = await readSearch(searchParams);
   const topic = CONTACT_TOPICS.find((t) => t.value === sp.topic?.toUpperCase())?.value as ContactCategory | undefined;
   const tel = site.phone.replace(/\s/g, "");
@@ -36,7 +39,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
 
       <div className="wrap grid gap-12 py-14 lg:grid-cols-[1fr_360px]">
         <section aria-label="Contact form" className="rounded-[var(--radius-card)] border border-line p-6 sm:p-10">
-          <ContactForm initialTopic={topic} />
+          <ContactForm initialTopic={topic} initialMessage={interestMessage(sp)} />
         </section>
 
         <aside className="space-y-4">

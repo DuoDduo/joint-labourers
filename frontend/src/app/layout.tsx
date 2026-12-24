@@ -36,7 +36,7 @@ const organisationJsonLd = {
   description: site.description,
   email: site.email,
   telephone: site.phone,
-  areaServed: "Africa",
+  areaServed: "African Sahel",
 };
 
 export const viewport: Viewport = { themeColor: "#14145a" };

@@ -12,6 +12,7 @@ const pages = [
   { path: "/pray/watches/", heading: /./ },
   { path: "/give/", heading: /Give/i },
   { path: "/missionaries/", heading: /labourers/i },
+  { path: "/sahel-welfare/", heading: /Protect their families/i },
   { path: "/contact/", heading: /hear from you/i },
   { path: "/privacy/", heading: /Privacy/i },
   { path: "/terms/", heading: /Terms/i },
@@ -91,4 +92,18 @@ test("contact form sends and confirms", async ({ page }) => {
   await page.getByLabel(/^Message/).fill("Testing the contact form from the browser tests.");
   await page.getByRole("button", { name: /Send message/ }).click();
   await expect(page.getByText(/our partnerships team/)).toBeVisible();
+});
+
+test("welfare calculator prices a plan and fills in the contact form", async ({ page }) => {
+  await page.goto("/sahel-welfare/", { waitUntil: "networkidle" });
+  await expect(page.getByTestId("payment")).toHaveText("$308.33");
+  await page.getByRole("radio", { name: /Sahel Anchor/ }).check();
+  await page.getByRole("slider", { name: /How many families/ }).fill("3");
+  await page.getByText("Quarterly", { exact: true }).click();
+  await expect(page.getByTestId("payment")).toHaveText("$7,237.50");
+  await Promise.all([
+    page.waitForURL(/\/contact/, { timeout: 45_000 }),
+    page.getByRole("link", { name: /Register interest/ }).click(),
+  ]);
+  await expect(page.getByLabel(/^Message/)).toHaveValue(/3 missionary families on the Sahel Anchor plan/);
 });
