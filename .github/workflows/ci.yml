@@ -110,7 +110,7 @@ jobs:
         working-directory: backend
         run: |
           uv run alembic upgrade head && uv run python -m app.seed --demo
-          nohup uv run uvicorn app.main:app --port 4000 > api.log 2>&1 &
+          nohup .venv/bin/uvicorn app.main:app --port 4000 > api.log 2>&1 &
           for i in $(seq 1 30); do curl -fs http://127.0.0.1:4000/api/v1/health && exit 0; sleep 1; done
           cat api.log; exit 1
       - uses: pnpm/action-setup@v4
