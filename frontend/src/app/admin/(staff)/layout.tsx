@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import clsx from "clsx";
-import { Clock, Inbox, LayoutDashboard, LogOut, Menu, Users, X } from "lucide-react";
+import { Clock, Images, Inbox, LayoutDashboard, PenLine, LogOut, Menu, Users, X } from "lucide-react";
 
 import { ApiError } from "@/lib/api/client";
 import { StaffContext } from "@/lib/auth/StaffContext";
@@ -15,8 +15,10 @@ const NAV = [
   { href: "/admin", label: "Overview", icon: LayoutDashboard, roles: [] as string[] },
   { href: "/admin/contact", label: "Contact inbox", icon: Inbox, roles: ["ADMIN", "FIELD_COORDINATOR", "FINANCE"] },
   { href: "/admin/missionaries", label: "Missionaries", icon: Users, roles: ["ADMIN", "FIELD_COORDINATOR"] },
+  { href: "/admin/gallery", label: "Gallery & reports", icon: Images, roles: ["ADMIN", "CONTENT_EDITOR"] },
+  { href: "/admin/content", label: "Page text", icon: PenLine, roles: ["ADMIN", "CONTENT_EDITOR"] },
 ];
-const LATER = ["Needs", "Donations", "Prayer", "Gallery", "Content", "Users"];
+const LATER = ["Needs", "Donations", "Prayer", "Users"];
 
 export default function StaffLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter();

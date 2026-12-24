@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Pencil, Plus, ShieldCheck, X } from "lucide-react";
 
+import { MediaPicker } from "@/components/admin/MediaPicker";
 import { Button } from "@/components/ui/Button";
 import { ApiError, apiBrowserGet } from "@/lib/api/client";
 import type { Currency, Region } from "@/lib/api/types";
@@ -18,6 +19,7 @@ type AdminMissionary = {
   region: Region;
   ministryFocus: string | null;
   bio: string;
+  photo: { id: string; url: string; altText: string | null } | null;
   isActive: boolean;
   monthlyTargetMinor: string;
   monthlyTargetCurrency: Currency;
@@ -52,7 +54,8 @@ export default function AdminMissionaries() {
       .catch(() => setRegions([]));
   }, [load]);
 
-  const openEditor = (m?: AdminMissionary) => setEditing(m ?? { isActive: true, monthlyTargetCurrency: "NGN" });
+  const openEditor = (m?: AdminMissionary) =>
+    setEditing(m ?? { isActive: true, isSensitive: true, monthlyTargetCurrency: "NGN" });
 
   return (
     <div className="space-y-6">
@@ -143,6 +146,8 @@ function Editor({
   onSaved: () => void;
 }) {
   const [busy, setBusy] = useState(false);
+  const [sensitive, setSensitive] = useState(draft.isSensitive ?? true);
+  const [photo, setPhoto] = useState<{ id: string } | null>(draft.photo ?? null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -184,7 +189,8 @@ function Editor({
             const body = {
               publicName: f.get("publicName"),
               regionSlug: f.get("regionSlug"),
-              isSensitive: f.get("isSensitive") === "on",
+              isSensitive: sensitive,
+              photoMediaId: sensitive ? null : (photo?.id ?? null),
               publicLocation: f.get("publicLocation") || null,
               ministryFocus: f.get("ministryFocus") || null,
               bio: f.get("bio"),
@@ -212,7 +218,12 @@ function Editor({
             <input name="publicName" required minLength={2} defaultValue={draft.publicName} className={input} />
           </label>
           <label className="flex gap-3 rounded-xl bg-gold-50 p-4 text-sm">
-            <input type="checkbox" name="isSensitive" defaultChecked={draft.isSensitive} className="mt-0.5 size-4" />
+            <input
+              type="checkbox"
+              checked={sensitive}
+              onChange={(e) => setSensitive(e.target.checked)}
+              className="mt-0.5 size-4"
+            />
             <span>
               <strong>Serves in a sensitive area.</strong> No photo is ever shown, and only the alias and general region
               appear publicly.
@@ -236,12 +247,21 @@ function Editor({
               Public location
               <input
                 name="publicLocation"
-                placeholder="e.g. Bong County, Liberia"
+                placeholder="e.g. Lake Chad Basin"
                 defaultValue={draft.publicLocation ?? ""}
                 className={input}
               />
             </label>
           </div>
+          {!sensitive && (
+            <fieldset>
+              <legend className="mb-2 text-sm font-semibold">Photo (optional)</legend>
+              <MediaPicker
+                selected={photo ? [photo.id] : []}
+                onToggle={(m) => setPhoto((p) => (p?.id === m.id ? null : m))}
+              />
+            </fieldset>
+          )}
           <label className="block text-sm font-semibold">
             Ministry focus (one line)
             <input name="ministryFocus" maxLength={200} defaultValue={draft.ministryFocus ?? ""} className={input} />

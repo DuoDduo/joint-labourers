@@ -25,7 +25,16 @@ const config: NextConfig = staticExport
   : {
       reactStrictMode: true,
       poweredByHeader: false,
-      images: { formats: ["image/avif", "image/webp"] },
+      images: {
+        formats: ["image/avif", "image/webp"],
+        remotePatterns: [
+          { protocol: "https", hostname: "res.cloudinary.com" },
+          // Uploads kept on disk by the local API
+          ...(process.env.NODE_ENV === "development"
+            ? [{ protocol: "http" as const, hostname: "localhost", pathname: "/media/**" }]
+            : []),
+        ],
+      },
       async headers() {
         return [
           {

@@ -9,6 +9,10 @@ import { TopPanel } from "@/components/layout/TopPanel";
 import { ButtonLink } from "@/components/ui/Button";
 import { illustration } from "@/config/illustrations";
 import { photos } from "@/config/photos";
+import { apiGet } from "@/lib/api/client";
+import type { Album, Report } from "@/lib/api/types";
+
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Gallery",
@@ -43,7 +47,15 @@ const CH3 = [
 const CH4 = ["luke-8-3.jpg", "philippians-2-25.jpg", "ecclesiastes-3-1.jpg"].map(art);
 const CH5 = art("revelation-4-10.jpg");
 const FIELD = Object.values(photos).map(photo);
-const ALL: GalleryItem[] = [...CH1, ...CH2, ...CH3, ...CH4, CH5, ...FIELD];
+const STORY: GalleryItem[] = [...CH1, ...CH2, ...CH3, ...CH4, CH5];
+
+const fieldPhoto = (a: Album, p: Album["photos"][number]): GalleryItem => ({
+  src: p.url,
+  width: p.width ?? 1200,
+  height: p.height ?? 800,
+  alt: p.alt,
+  caption: p.caption ?? a.title,
+});
 
 const PANORAMA = [CH3[0]!, CH2[0]!, CH4[0]!, CH1[0]!, CH2[2]!];
 const FAN = [CH1[1]!, CH4[0]!, CH2[3]!];
@@ -125,9 +137,20 @@ function Caption({ item, light = false }: { item: GalleryItem; light?: boolean }
 }
 
 // ── Page ────────────────────────────────────────────────────────────────────
-export default function GalleryPage() {
+export default async function GalleryPage() {
+  const [albums, reports] = await Promise.all([
+    apiGet<Album[]>("/albums", { revalidate: 300 }).catch(() => []),
+    apiGet<Report[]>("/reports", { revalidate: 300 }).catch(() => []),
+  ]);
+  // Real field photos replace the placeholders as soon as an album is published.
+  const published = [
+    ...new Map(albums.flatMap((a) => a.photos.map((p) => [p.url, fieldPhoto(a, p)] as const))).values(),
+  ];
+  const field = published.length > 0 ? published : FIELD;
+  const all = [...STORY, ...field];
+
   return (
-    <StoryGallery items={ALL}>
+    <StoryGallery items={all}>
       {/* Hero: staggered title + curved panorama of panels */}
       <TopPanel>
         <div className="px-5 pt-12 sm:px-8 sm:pt-16 lg:px-12">
@@ -432,7 +455,7 @@ export default function GalleryPage() {
               { icon: HandHeart, title: "Prayer first", text: "No gift or service without a commitment to pray." },
               { icon: ShieldCheck, title: "Checked needs", text: "Every need confirmed by a field coordinator." },
               { icon: Sparkles, title: "Proof it was met", text: "Photos and thanks from the field for every giver." },
-              { icon: Globe2, title: "Every nation", text: "Labourers in unreached territories across Africa." },
+              { icon: Globe2, title: "Across the Sahel", text: "Labourers among unreached communities." },
             ].map((f) => (
               <li key={f.title} className="text-center">
                 <span className="mx-auto flex size-14 items-center justify-center rounded-full border border-white/25">
@@ -459,7 +482,7 @@ export default function GalleryPage() {
             </p>
           </div>
           <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {FIELD.map((item, i) => (
+            {field.map((item, i) => (
               <Tile
                 key={item.src}
                 item={item}
@@ -498,14 +521,20 @@ export default function GalleryPage() {
           </h2>
           <p className="mt-3">Field reports and prayer newsletters to download, print and share with your church.</p>
           <ul className="mt-6 divide-y divide-line rounded-2xl bg-white ring-1 ring-line">
-            {["Q1 2027 Harvest Bulletin", "Q4 2026 Harvest Bulletin"].map((r) => (
-              <li key={r} className="flex items-center justify-between gap-4 px-5 py-4">
-                <span className="flex items-center gap-3 font-medium text-ink-900">
-                  <FileText className="size-4 text-brand" aria-hidden /> {r}
-                </span>
-                <span className="rounded-full bg-surface px-3 py-1 text-xs text-ink-500">Coming soon</span>
+            {reports.map((r) => (
+              <li key={r.id}>
+                <a
+                  href={r.fileUrl}
+                  className="flex items-center justify-between gap-4 px-5 py-4 font-medium text-ink-900 hover:text-brand"
+                >
+                  <span className="flex items-center gap-3">
+                    <FileText className="size-4 text-brand" aria-hidden /> {r.title}
+                  </span>
+                  <span className="text-sm">{r.period} (PDF)</span>
+                </a>
               </li>
             ))}
+            {reports.length === 0 && <li className="px-5 py-4">The first bulletin will appear here soon.</li>}
           </ul>
         </article>
       </section>

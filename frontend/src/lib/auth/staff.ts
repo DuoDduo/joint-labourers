@@ -32,7 +32,10 @@ async function raw<T>(path: string, init: RequestInit = {}): Promise<T> {
   const res = await fetch(`${BASE}${path}`, {
     ...init,
     credentials: "include",
-    headers: { Accept: "application/json", ...(init.body ? { "Content-Type": "application/json" } : {}) },
+    headers: {
+      Accept: "application/json",
+      ...(typeof init.body === "string" ? { "Content-Type": "application/json" } : {}),
+    },
   });
   if (res.status === 204) return undefined as T;
   if (res.ok) return (await res.json()) as T;
@@ -52,7 +55,8 @@ async function raw<T>(path: string, init: RequestInit = {}): Promise<T> {
 export async function staff<T>(path: string, init: { method?: string; body?: unknown } = {}): Promise<T> {
   const req: RequestInit = {
     method: init.method ?? "GET",
-    body: init.body === undefined ? undefined : JSON.stringify(init.body),
+    // FormData (uploads) goes as is: the browser sets its own multipart header.
+    body: init.body === undefined || init.body instanceof FormData ? init.body : JSON.stringify(init.body),
   };
   try {
     return await raw<T>(path, req);
