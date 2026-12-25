@@ -1,0 +1,2 @@
+patchedDependencies:
+  next@15.5.29: patches/next@15.5.29.patch
